@@ -1864,9 +1864,25 @@ Until now, we checked our code by running it and looking at what it prints. This
 - **Part 1** (guided): `assert`, test functions, tolerance, and errors.
 - **Part 2** (on your own): tests for the cookie jar.
 
-Create a folder `class12` in the [CS50 codespace](https://cs50.dev/), and copy into it the script `nursery.py` of Class 11 (`cp ../class11/nursery.py .`). If the script ends with code that creates and prints trays, delete it or move it to another script, since `nursery.py` will be imported by the tests. Check that `pytest` is installed with `pytest --version`, and otherwise install it with `pip install pytest`.
+Create a folder `class12` in the [CS50 codespace](https://cs50.dev/), and start from the script `nursery.py` described in *Setup* below.
 
 <ul>
+<details markdown="block">
+<summary> Setup: the starting script <code>nursery.py</code> </summary>
+
+Your own `nursery.py` changed many times during the exercises of Class 11. To start Class 12 from the same point, download the script [class12/nursery.py](class12/nursery.py), which contains class `Tray` of Class 11 (2.4): trays of different capacities, with the read-only properties `capacity`, `n_plants` and `free_cells`.
+```
+$ mkdir class12
+$ cd class12
+$ wget https://raw.githubusercontent.com/isa-ulisboa/greends-ipython/main/class12/nursery.py
+$ code nursery.py
+```
+The script only defines the class, and does not run any code: this is important, since `nursery.py` will be imported by the tests. The tests are written in a second script, `test_nursery.py`, in the same folder. `nursery.py` only changes in the exercises where you break a method on purpose, to see a test fail.
+
+Check that `pytest` is installed with `pytest --version`, and otherwise install it with `pip install pytest`.
+
+</details>
+
 <details markdown="block">
 <summary> Part 1 — Unit tests with <code>pytest</code> </summary>
 
@@ -1950,7 +1966,6 @@ def test_capacity_is_read_only():
 - The code **inside** the `with` block must raise the error: the test passes if it raises `ValueError`, and fails if it raises no error (or a different one).
 - Put only the line that should raise the error inside the `with` block: the lines after it, inside the block, are not run.
 - After the `with` block, the test continues: it is a good place to check that the object did not change.
-- If you raise `CapacityError` (Class 11, 4.1), `pytest.raises(ValueError)` still passes, since a `CapacityError` *is a* `ValueError`.
 
 - *Exercise 1.4*: Comment out the line `raise ValueError(...)` in `remove_plants`, and write a test that catches the bug.
 
