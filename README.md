@@ -1855,14 +1855,17 @@ In Class 12, you will write tests for your class `Jar` in `test_jar.py`.
 ---
 
 <details markdown="block">
-<summary><h2>  Class 12 (December 4, 2026): unit tests with pytest </h2></summary>
+<summary><h2>  Class 12 (December 4, 2026): unit tests with pytest; packing and unpacking, lambda, map, filter </h2></summary>
 
 - CS50P short on [pytest](https://cs50.harvard.edu/python/2022/shorts/pytest/) (on the [Lecture 5 page](https://cs50.harvard.edu/python/weeks/5/)). [Lecture 5: Unit Tests](https://cs50.harvard.edu/python/weeks/5/) and its [notes](https://cs50.harvard.edu/python/notes/5/) go further, if you are interested.
 
-Until now, we checked our code by running it and looking at what it prints. This becomes tedious, and error prone, as the code grows: each change can break something that worked before. In the first half of this class, we write **unit tests**: small functions that check automatically that other functions and classes work as expected. We only need three tools: `assert`, `pytest.approx` (to compare floats with a tolerance), and `with pytest.raises(...)` (to check that the right error is raised). This is enough to write the tests of the *Cookie jar* assignment.
+Until now, we checked our code by running it and looking at what it prints. This becomes tedious, and error prone, as the code grows: each change can break something that worked before. In the first half of this class, we write **unit tests**: small functions that check automatically that other functions and classes work as expected. We only need three tools: `assert`, `pytest.approx` (to compare floats with a tolerance), and `with pytest.raises(...)` (to check that the right error is raised). This is enough to write the tests of the *Cookie jar* assignment. In the second half, we see a few tools of Python that are not specific to classes: the packing and unpacking operators `*` and `**`, functions with any number of arguments (`*args` and `**kwargs`), and the functions `lambda`, `map` and `filter`, with the tree inventory of a park as example.
 
 - **Part 1** (guided): `assert`, test functions, tolerance, and errors.
 - **Part 2** (on your own): tests for the cookie jar.
+- **Part 3** (guided): packing and unpacking, `*args` and `**kwargs`.
+- **Part 4** (guided): `lambda`, `map`, `filter`, and `key` functions.
+- **Part 5** (on your own): exercises.
 
 Create a folder `class12` in the [CS50 codespace](https://cs50.dev/), and start from the script `nursery.py` described in *Setup* below.
 
@@ -2026,6 +2029,159 @@ def test_str():
 For each method, test the usual cases, the limits (an empty jar, a full jar) and the errors, as in 1.5. For instance: does `Jar(-1)` raise `ValueError`? And depositing more cookies than fit in the jar? And withdrawing more cookies than there are in the jar?
 
 - **2.2** Check your tests: break `jar.py` on purpose (for instance, make `deposit` ignore the capacity), and check that at least one of your tests fails. Then fix `jar.py`, and submit both files.
+
+</details>
+
+<details markdown="block">
+<summary> Part 3 — Packing and unpacking: <code>*</code>, <code>**</code>, <code>*args</code>, <code>**kwargs</code> </summary>
+
+In the second half of the class, we use a new example: the tree inventory of a park. Download the script [class12/trees.py](class12/trees.py) into the folder `class12`:
+```
+$ wget https://raw.githubusercontent.com/isa-ulisboa/greends-ipython/main/class12/trees.py
+$ code trees.py
+```
+It contains a list `TREES`, with one tuple per tree: `(tree_id, species, dbh_cm, height_m)`, where *dbh* is the diameter at breast height (1.30 m), in centimetres. Write the code of Parts 3 and 4 in `main()`, or in a new script that starts with `from trees import TREES`.
+
+**3.1 Unpacking.** You have already unpacked tuples: the values of a tuple are assigned to several variables in one line.
+```python
+tree_id, species, dbh, height = TREES[0]      # ("T01", "Quercus suber", 41.0, 11.5)
+for tree_id, species, dbh, height in TREES:   # unpacking in a for loop
+    print(f"{tree_id}: {species}, {dbh} cm")
+```
+The operator `*` **packs** the remaining values into a list, so that the number of variables does not have to match the number of values:
+```python
+tree_id, *measures = TREES[0]       # tree_id = "T01", measures = ["Quercus suber", 41.0, 11.5]
+dbhs = sorted(dbh for _, _, dbh, _ in TREES)
+smallest, *others, largest = dbhs   # first value, last value, and a list with the values in between
+```
+(`_` is the usual name for a value that is not used.)
+
+**3.2 Unpacking into a list, a dictionary, or a function call.** In the other direction, `*` **unpacks** a list (or tuple) into its values, and `**` unpacks a dictionary into its pairs `key: value`:
+```python
+cork_oaks = ["T01", "T02", "T05", "T11"]
+pines = ["T03", "T08"]
+selected = [*cork_oaks, *pines, "T12"]            # one list with all the values
+
+defaults = {"health": "unknown", "protected": False}
+measured = {"health": "good", "dbh_cm": 41.0}
+record = {**defaults, **measured}                 # {'health': 'good', 'protected': False, 'dbh_cm': 41.0}
+```
+In `record`, the values of `measured` replace the values of `defaults` with the same key, since they come later. In a function call, `*` passes the values of a list as **positional** arguments, and `**` passes a dictionary as **named** (keyword) arguments. For instance, with class `Tray` of Part 1:
+```python
+from nursery import Tray
+
+row = ("Pansy", 20, 24)
+tray1 = Tray(*row)              # the same as Tray("Pansy", 20, 24)
+
+data = {"species": "Petunia", "n_plants": 10, "capacity": 50}
+tray2 = Tray(**data)            # the same as Tray(species="Petunia", n_plants=10, capacity=50)
+
+print(*TREES, sep="\n")         # the same as print(TREES[0], TREES[1], ..., sep="\n")
+```
+The last line is used in `main()` of `trees.py`: compare its output with `print(TREES)`.
+
+**3.3 `*args`: any number of positional arguments.** `print` accepts any number of arguments. Our functions can do the same: in the definition of the function, `*args` packs all the positional arguments into a **tuple**. The basal area of a tree is the area of the cross-section of its trunk at 1.30 m, in m². The basal area of a group of trees is the sum of the basal areas of the trees:
+```python
+import math
+
+def basal_area(*dbhs):
+    """Total basal area (m²) of trees with the given dbh (cm)."""
+    total = 0
+    for dbh in dbhs:                         # dbhs is a tuple
+        total += math.pi * (dbh / 200) ** 2  # dbh in cm / 200 = radius in m
+    return total
+
+print(basal_area(41.0))                      # one tree
+print(basal_area(41.0, 18.5, 33.5))          # three trees
+dbhs = [dbh for _, _, dbh, _ in TREES]
+print(basal_area(*dbhs))                     # all the trees: unpack the list (3.2)
+```
+The name `args` is a convention: what matters is the `*`. Here, `dbhs` is clearer.
+
+**3.4 `**kwargs`: any number of named arguments.** In the definition of a function, `**kwargs` packs all the named arguments that do not match other parameters into a **dictionary**. This is useful to accept optional information that the function does not need to know in advance:
+```python
+def tree_record(tree_id, species, **details):
+    """Return a dictionary with the data of a tree, and any other details."""
+    return {"tree_id": tree_id, "species": species, **details}
+
+print(tree_record("T13", "Quercus suber"))
+print(tree_record("T14", "Pinus pinea", dbh_cm=30.5, health="good", notes="near the lake"))
+```
+
+**3.5 Order of the parameters.** A function can combine all kinds of parameters, in this order: regular parameters, parameters with default values, `*args`, `**kwargs`. For instance, `print` is defined as `print(*objects, sep=" ", end="\n", ...)`: all positional arguments are packed into `objects`, so `sep` and `end` can only be given by name.
+
+- *Exercise 3.5*: Write a function `mean(*values)` that returns the mean of any number of values, and raises `ValueError` if there are no values. Use it to compute the mean height of the trees, with `mean(*heights)`.
+
+</details>
+
+<details markdown="block">
+<summary> Part 4 — <code>lambda</code>, <code>map</code>, <code>filter</code>, and <code>key</code> functions </summary>
+
+**4.1 Functions are values.** A function can be passed as an argument to another function, as any other value. We use this function, for one tree:
+```python
+import math
+
+def tree_basal_area(tree):
+    tree_id, species, dbh, height = tree
+    return math.pi * (dbh / 200) ** 2
+```
+
+**4.2 `map`.** `map(function, values)` applies the function to each value. It returns an iterator, which can be converted to a list with `list`:
+```python
+areas = list(map(tree_basal_area, TREES))       # one basal area per tree
+areas = [tree_basal_area(t) for t in TREES]     # the same, with a list comprehension (Class 4)
+```
+Note that the function is passed **without parentheses**: `map` calls it for each tree.
+
+**4.3 `filter`.** `filter(function, values)` keeps the values for which the function returns `True`:
+```python
+def is_large(tree):
+    return tree[2] >= 40                        # dbh of at least 40 cm
+
+large = list(filter(is_large, TREES))           # T01, T03, T06
+large = [t for t in TREES if is_large(t)]       # the same, with a list comprehension
+```
+
+**4.4 `lambda`.** Functions such as `is_large` are short and used only once. A `lambda` defines a small function, with no name, in a single expression: `lambda arguments: expression`. The value of the expression is returned:
+```python
+large = list(filter(lambda t: t[2] >= 40, TREES))
+cork_oaks = list(filter(lambda t: t[1] == "Quercus suber", TREES))
+heights_ft = list(map(lambda t: t[3] * 3.281, TREES))     # heights in feet
+```
+`lambda t: t[2] >= 40` is the same as `is_large`, without the name. A `lambda` can only contain one expression: no `if` blocks, no loops, no `return`.
+
+**4.5 `key` functions.** The most common use of `lambda` is the argument `key` of `sorted`, `min` and `max`, which tells how the values are compared:
+```python
+by_height = sorted(TREES, key=lambda t: t[3], reverse=True)    # tallest first
+tallest = max(TREES, key=lambda t: t[3])                       # ("T06", "Platanus x hispanica", 61.0, 22.0)
+thinnest = min(TREES, key=lambda t: t[2])
+```
+It also works with objects, for instance with the trays of Part 1: `sorted(trays, key=lambda tray: tray.free_cells)`.
+
+**4.6 Which one to use?** A list comprehension is usually the most readable way to transform or select values, and it is the most common in Python code. `map` and `filter` are convenient when the function already exists (`map(int, ["3", "5"])`), and `lambda` is mostly used for short `key` functions. Do not give a name to a `lambda` (`area = lambda t: ...`): use `def`.
+
+- *Exercise 4.6*: Write the list of the species of the trees, without repetitions and sorted alphabetically, in one line. (Hint: `set`, then `sorted`.)
+
+</details>
+
+<details markdown="block">
+<summary> Part 5 — On your own </summary>
+
+*Tree inventory*
+
+- **5.1** In the field, foresters often measure the **circumference** of the trunk at 1.30 m with a tape, and compute the diameter with `dbh = circumference / π`. Given the list `circumferences = [128.8, 58.1, 163.4, 91.1]` (cm), use `map` and `lambda` to compute the list of diameters, rounded to one decimal place.
+- **5.2** In Portugal, cork can only be harvested from cork oaks (*Quercus suber*) whose circumference at 1.30 m is at least 70 cm. Use `filter` and `lambda` to select, from `TREES`, the cork oaks from which cork can be harvested. Then write the same with a list comprehension.
+- **5.3** Use `sorted` with `key` to list the trees by species, and, for the same species, by decreasing dbh. (Hint: the `key` can return a tuple, such as `(t[1], -t[2])`.)
+- **5.4** Write a function `count_species(*species)` that returns a dictionary with the number of trees of each of the given species, for instance `count_species("Pinus pinea", "Olea europaea")` returns `{"Pinus pinea": 2, "Olea europaea": 2}`. With no arguments, it should count all the species.
+- **5.5** Write a function `add_tree(trees, tree_id, species, dbh_cm, height_m, **details)` that appends a tree to the list `trees`, and returns a dictionary with all its data, including the `details` (as `tree_record` in 3.4). Raise `ValueError` if `dbh_cm` or `height_m` are not positive.
+
+*Tests (Part 1)*
+
+- **5.6** Move `basal_area` (3.3), `mean` (3.5) and `add_tree` (5.5) to `trees.py`, and write `test_trees.py` with tests for them. Use `pytest.approx` for basal areas and means, and `pytest.raises` for `mean()` with no values and for `add_tree` with a negative dbh.
+
+*Field productivity*
+
+- **5.7** `map` can receive two lists, and then the function receives one value of each: `map(lambda y, a: y / a, yields, areas)`. Given the yields (t) and areas (ha) of four fields, `yields = [8.5, 9.1, 5.4, 10.0]` and `areas = [2.0, 2.5, 1.8, 3.0]`, compute the productivity (t/ha) of each field, rounded to two decimal places. Then use `zip` and `filter` to get the list of pairs `("Field 1", productivity)` for the fields with productivity above 3.5 t/ha.
 
 </details>
 </ul>
