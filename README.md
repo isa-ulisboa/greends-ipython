@@ -1877,7 +1877,7 @@ $ cd class12
 $ wget https://raw.githubusercontent.com/isa-ulisboa/greends-ipython/main/class12/nursery.py
 $ code nursery.py
 ```
-The script only defines the class, and does not run any code: this is important, since `nursery.py` will be imported by the tests. The tests are written in a second script, `test_nursery.py`, in the same folder. `nursery.py` only changes in the exercises where you break a method on purpose, to see a test fail.
+The script only defines the class, and does not run any code: this is important, since `nursery.py` will be imported by the tests (see 1.6 for how to add code that runs only with `python nursery.py`). The tests are written in a second script, `test_nursery.py`, in the same folder. `nursery.py` only changes in the exercises where you break a method on purpose, to see a test fail.
 
 Check that `pytest` is installed with `pytest --version`, and otherwise install it with `pip install pytest`.
 
@@ -1976,6 +1976,27 @@ def test_capacity_is_read_only():
 - the **errors**: the calls that must raise an exception, and that the object did not change after it.
 
 - *Exercise 1.5*: Write tests for the limits: `Tray("Pansy", 0)`, `Tray("Pansy", 24, capacity=24)`, and removing all the plants of a tray.
+
+**1.6 Note: code that runs only when the script is run.** `nursery.py` only defines the class, so that importing it runs no code. But it is often useful to keep, in the same script, some code that uses the class, for instance to try it with `python nursery.py`. Put that code in a function `main()`, and call it at the end of the script inside `if __name__ == "__main__":`
+```python
+class Tray:
+    ...
+
+
+def main():
+    tray = Tray("Pansy", 25)
+    tray.add_plants(10)
+    print(tray)
+
+
+if __name__ == "__main__":
+    main()
+```
+- When the script is run with `python nursery.py`, Python sets the variable `__name__` to `"__main__"`, so `main()` is called and the tray is printed.
+- When the script is imported, with `from nursery import Tray` in `test_nursery.py`, `__name__` is `"nursery"` (the name of the module), so `main()` is not called, and the tests are not disturbed by prints or by errors in that code.
+- This is how the CS50P problems are organized since Lecture 0, and it is what allows `pytest` to import their functions and classes.
+
+- *Exercise 1.6*: Add `main()` and the `if __name__ == "__main__":` lines to `nursery.py`, and run `python nursery.py` and `pytest -s test_nursery.py` (`-s` shows what is printed during the tests). Then replace the two last lines by a single line `main()`, without indentation, and run both commands again: what changes?
 
 </details>
 
