@@ -1852,39 +1852,37 @@ In Class 12, you will write tests for your class `Jar` in `test_jar.py`.
 
 </details>
 
-<!--
-
 ---
 
 <details markdown="block">
 <summary><h2>  Class 12 (December 4, 2026): unit tests with pytest </h2></summary>
 
-- CS50P, [Lecture 5: Unit Tests](https://cs50.harvard.edu/python/weeks/5/), and the short on [pytest](https://cs50.harvard.edu/python/2022/shorts/pytest/).
-- pytest documentation: <https://docs.pytest.org/>
+- CS50P short on [pytest](https://cs50.harvard.edu/python/2022/shorts/pytest/) (on the [Lecture 5 page](https://cs50.harvard.edu/python/weeks/5/)). [Lecture 5: Unit Tests](https://cs50.harvard.edu/python/weeks/5/) and its [notes](https://cs50.harvard.edu/python/notes/5/) go further, if you are interested.
 
-Until now, we checked our code by running it and looking at what it prints. This becomes tedious, and error prone, as the code grows: each change can break something that worked before. In this class, we write **unit tests**: small functions that check automatically that other functions and classes work as expected. We test class `Tray` of Class 11, and your class `Jar`.
+Until now, we checked our code by running it and looking at what it prints. This becomes tedious, and error prone, as the code grows: each change can break something that worked before. In the first half of this class, we write **unit tests**: small functions that check automatically that other functions and classes work as expected. We only need three tools: `assert`, `pytest.approx` (to compare floats with a tolerance), and `with pytest.raises(...)` (to check that the right error is raised). This is enough to write the tests of the *Cookie jar* assignment.
 
-- **Part 1** (guided): `assert`, and test functions with `pytest`.
-- **Part 2** (guided): what to test.
-- **Part 3** (on your own): tests for the nursery, for a farm, and for the cookie jar.
+- **Part 1** (guided): `assert`, test functions, tolerance, and errors.
+- **Part 2** (on your own): tests for the cookie jar.
 
 Create a folder `class12` in the [CS50 codespace](https://cs50.dev/), and copy into it the script `nursery.py` of Class 11 (`cp ../class11/nursery.py .`). If the script ends with code that creates and prints trays, delete it or move it to another script, since `nursery.py` will be imported by the tests. Check that `pytest` is installed with `pytest --version`, and otherwise install it with `pip install pytest`.
 
 <ul>
 <details markdown="block">
-<summary> Part 1 — <code>assert</code> and test functions </summary>
+<summary> Part 1 — Unit tests with <code>pytest</code> </summary>
 
 **1.1 `assert`.** The statement `assert condition` does nothing if the condition is `True`, and raises an `AssertionError` if it is `False`:
 ```python
+from nursery import Tray
+
 tray = Tray("Pansy", 25)
 tray.add_plants(10)
 assert tray.n_plants == 35      # nothing happens: the method works
 assert tray.n_plants == 30      # AssertionError
 ```
+In a script, the first `AssertionError` stops the script, and the remaining checks are not run.
 
-**1.2 Test functions.** With `pytest`, each check is written in a **test function** whose name starts with `test_`, in a separate file whose name starts with `test_`. `pytest` finds and runs all test functions, and reports which ones pass and which ones fail, instead of stopping at the first error. Create the file `test_nursery.py` in the folder `class12`:
+**1.2 Test functions.** With `pytest`, the checks are written in **test functions**, whose names start with `test_`, in a separate file whose name starts with `test_`. `pytest` finds and runs all the test functions, and reports which ones pass and which ones fail, instead of stopping at the first error. Create the file `test_nursery.py` in the folder `class12`:
 ```python
-import pytest
 from nursery import Tray
 
 
@@ -1900,24 +1898,6 @@ def test_remove_plants():
     tray.remove_plants(4)
     assert tray.n_plants == 6
     assert tray.free_cells == 18
-
-
-def test_too_many_plants():
-    with pytest.raises(ValueError):
-        Tray("Pansy", 30, capacity=24)
-
-
-def test_add_too_many():
-    tray = Tray("Pansy", 40)
-    with pytest.raises(ValueError, match="only has 50 cells"):
-        tray.add_plants(20)
-    assert tray.n_plants == 40            # the tray did not change
-
-
-def test_capacity_is_read_only():
-    tray = Tray("Pansy")
-    with pytest.raises(AttributeError):
-        tray.capacity = 100
 ```
 and run, in the terminal:
 ```
@@ -1925,122 +1905,91 @@ $ pytest test_nursery.py
 $ pytest -v test_nursery.py     # one line per test
 ```
 - `from nursery import Tray` imports the class from `nursery.py` (Class 5). This is why `nursery.py` should not contain code that runs when it is imported.
-- Each test creates its own trays, so that tests do not depend on each other.
-- `with pytest.raises(ValueError):` passes only if the code inside raises `ValueError`; `match` also checks the error message.
-- With no arguments, `pytest` runs all files `test_*.py` (or `*_test.py`) in the current folder and its subfolders.
+- The test functions have no arguments, and return nothing: they only create objects, call methods, and `assert` the results.
+- Each test creates its own trays, so that the tests do not depend on each other.
 
-- *Exercise 1.2*: Break one method on purpose (for instance, replace `-=` by `+=` in `remove_plants`), run `pytest`, and read the report. Then fix it.
+- *Exercise 1.2*: Break `remove_plants` on purpose (replace `-=` by `+=`), run `pytest test_nursery.py`, and read the report: which test fails, and which values does `pytest` show? Then fix it.
 
-</details>
-
-<details markdown="block">
-<summary> Part 2 — What to test </summary>
-
-Good tests check:
-
-- the **usual cases**: `add_plants(10)` on a tray with 20 plants gives 30 plants;
-- the **limits**: a tray with 0 plants, a full tray (`n_plants == capacity`), removing all the plants;
-- the **errors**: the cases that must raise an exception, and that the object did not change after the exception;
-- after each bug that is found, a test that would have caught it, so that it does not come back.
-
-Tests are written for one **unit** (a function, or a method) at a time, which is why they are called *unit tests*. A test should not depend on the order in which tests are run, nor on files or on the internet.
-
-- *Exercise 2.1*: Write tests for the limits: `Tray("Pansy", 0)`, `Tray("Pansy", 24, capacity=24)`, and removing all the plants of a tray.
-- *Exercise 2.2*: Write tests for `Tray.from_csv_row` and for `__add__` (Class 11, 5.1), including a test that checks that adding trays of different species raises `ValueError`.
-
-</details>
-
-<details markdown="block">
-<summary> Part 3 — On your own </summary>
-
-*Nursery*
-
-- **3.1** Write test functions for what you added in Class 11: the property `is_full` (2.7), `CapacityError` (4.1), `SeedTray` and `expected_plants` (4.2, 4.5), `Bench` (4.4), `max_uses` (5.4), and the functions `free_cells` and `full_trays` (5.3). Create the lists of trays inside the tests, not from a file.
-
-*Farm carbon footprint*
-
-The module below defines a class `Farm`, and the test file checks its methods. Copy both into the folder `class12`, and run `pytest test_farm_carbon_footprint.py`. Note the use of `pytest.approx`, which compares floats with a tolerance (here `abs=0.01`): floats are rarely exact (in Python, `0.1 + 0.2 == 0.3` is `False`), so they should not be compared with `==`.
-
-<details markdown="block">
-<summary> farm_carbon_footprint.py </summary>
-
-```python
-import math
-
-class Farm:
-    def __init__(self, name, area_hectares):
-        """Initialize the farm with a name and area in hectares."""
-        self.name = name
-        self.area_hectares = area_hectares
-        self.activities = []
-
-    def add_activity(self, activity, emissions_per_unit, units):
-        """Add an activity with emissions in kg CO2e per unit and units."""
-        self.activities.append((activity, emissions_per_unit, units))
-
-    def total_emissions(self):
-        """Calculate total carbon emissions from all activities."""
-        return sum(emissions_per_unit * units for _, emissions_per_unit, units in self.activities)
-
-    def emissions_per_hectare(self):
-        """Calculate carbon emissions per hectare."""
-        if self.area_hectares == 0:
-            raise ValueError("Farm area cannot be zero.")
-        return self.total_emissions() / self.area_hectares
-
-    def radius_circle_with_farm_area(self):
-        """Calculate the radius (in meters) of a circle that has the same area as the farm."""
-        return math.sqrt(self.area_hectares / math.pi) * 100
-```
-
-</details>
-
-<details markdown="block">
-<summary> test_farm_carbon_footprint.py </summary>
-
+**1.3 Floats: `assert` with a tolerance.** Floats are rarely exact: in Python, `0.1 + 0.2 == 0.3` is `False` (try it). So floats should not be compared with `==`. `pytest.approx` compares them with a **tolerance**. Add to `test_nursery.py`:
 ```python
 import pytest
-from farm_carbon_footprint import Farm
+from nursery import Tray
 
-def test_add_activity():
-    farm = Farm("Green Pastures", 10)
-    farm.add_activity("Tractor Usage", 50, 5)    # 50 kg CO2e per hour, 5 hours
-    farm.add_activity("Fertilizer Use", 10, 20)  # 10 kg CO2e per kg, 20 kg
-    assert len(farm.activities) == 2
+...
 
-def test_total_emissions():
-    farm = Farm("Green Pastures", 10)
-    farm.add_activity("Tractor Usage", 50, 5)
-    farm.add_activity("Fertilizer Use", 10, 20)
-    assert farm.total_emissions() == 450         # 250 + 200
-
-def test_emissions_per_hectare():
-    farm = Farm("Green Pastures", 10)
-    farm.add_activity("Tractor Usage", 50, 5)
-    farm.add_activity("Fertilizer Use", 10, 20)
-    assert farm.emissions_per_hectare() == 45    # 450 total / 10 hectares
-
-def test_emissions_per_hectare_zero_area():
-    farm = Farm("Tiny Farm", 0)
-    farm.add_activity("Tractor Usage", 50, 2)
-    with pytest.raises(ValueError, match="Farm area cannot be zero."):
-        farm.emissions_per_hectare()
-
-def test_radius_of_circle_with_farm_area():
-    farm = Farm("Circle Farm", 1)
-    assert farm.radius_circle_with_farm_area() == pytest.approx(56.42, abs=0.01)
-    farm = Farm("Circle Farm", 10)
-    assert farm.radius_circle_with_farm_area() == pytest.approx(178.41, abs=0.01)
+def test_occupancy():
+    tray = Tray("Petunia", 8, capacity=24)
+    occupancy = tray.n_plants / tray.capacity           # 0.3333...
+    assert occupancy == pytest.approx(1 / 3)            # default tolerance: relative, one in a million
+    assert occupancy == pytest.approx(0.33, abs=0.01)   # absolute tolerance: between 0.32 and 0.34
+    assert 0.1 + 0.2 == pytest.approx(0.3)
 ```
+- `pytest.approx(x)`, without `abs`, accepts values very close to `x` (relative difference below 0.000001): use it when the exact value is known, but the float may be slightly off.
+- `pytest.approx(x, abs=0.01)` accepts any value between `x - 0.01` and `x + 0.01`: use it when you only know the value to some decimal places.
+- Integers (such as `tray.n_plants`) and strings are exact: compare them with `==`.
+
+**1.4 Errors: `with pytest.raises(...)`.** Some calls *must* raise an exception, for instance creating a tray with too many plants. Add to `test_nursery.py`:
+```python
+def test_too_many_plants():
+    with pytest.raises(ValueError):
+        Tray("Pansy", 30, capacity=24)
+
+
+def test_add_too_many():
+    tray = Tray("Pansy", 40)
+    with pytest.raises(ValueError):
+        tray.add_plants(20)
+    assert tray.n_plants == 40            # after the error, the tray did not change
+
+
+def test_capacity_is_read_only():
+    tray = Tray("Pansy")
+    with pytest.raises(AttributeError):
+        tray.capacity = 100
+```
+- The code **inside** the `with` block must raise the error: the test passes if it raises `ValueError`, and fails if it raises no error (or a different one).
+- Put only the line that should raise the error inside the `with` block: the lines after it, inside the block, are not run.
+- After the `with` block, the test continues: it is a good place to check that the object did not change.
+- If you raise `CapacityError` (Class 11, 4.1), `pytest.raises(ValueError)` still passes, since a `CapacityError` *is a* `ValueError`.
+
+- *Exercise 1.4*: Comment out the line `raise ValueError(...)` in `remove_plants`, and write a test that catches the bug.
+
+**1.5 What to test.** Good tests check:
+
+- the **usual cases**: `add_plants(10)` on a tray with 20 plants gives 30 plants;
+- the **limits**: an empty tray, a full tray (`n_plants == capacity`), removing all the plants;
+- the **errors**: the calls that must raise an exception, and that the object did not change after it.
+
+- *Exercise 1.5*: Write tests for the limits: `Tray("Pansy", 0)`, `Tray("Pansy", 24, capacity=24)`, and removing all the plants of a tray.
 
 </details>
 
-- **3.2** Add a method `number_of_activities()` to class `Farm`, and a test for it.
-- **3.3** Change class `Farm` so that `ValueError` is raised when a farm is created with a negative `area_hectares` (check it in `__init__`, as in class `Tray` of Class 11). Write a test that checks it.
+<details markdown="block">
+<summary> Part 2 — On your own: tests for the cookie jar </summary>
 
-*Cookie jar*
+- **2.1** The *Cookie jar* problem (Class 11, 5.5, <https://cs50.harvard.edu/python/psets/8/jar/>) also asks for a file `test_jar.py`. In the folder of `jar.py`, write at least four test functions, one for each of `__init__`, `__str__`, `deposit` and `withdraw`, and run them with `pytest test_jar.py`. Start from:
+```python
+import pytest
+from jar import Jar
 
-- **3.4** Write at least four test functions for your class `Jar` (Class 11) in `test_jar.py`, one for each of `__init__`, `__str__`, `deposit` and `withdraw`, and run them with `pytest test_jar.py`.
+
+def test_init():
+    jar = Jar()
+    assert jar.capacity == 12
+    assert jar.size == 0
+    ...
+
+
+def test_str():
+    jar = Jar()
+    assert str(jar) == ""
+    jar.deposit(1)
+    assert str(jar) == "🍪"
+    ...
+```
+For each method, test the usual cases, the limits (an empty jar, a full jar) and the errors, as in 1.5. For instance: does `Jar(-1)` raise `ValueError`? And depositing more cookies than fit in the jar? And withdrawing more cookies than there are in the jar?
+
+- **2.2** Check your tests: break `jar.py` on purpose (for instance, make `deposit` ignore the capacity), and check that at least one of your tests fails. Then fix `jar.py`, and submit both files.
 
 </details>
 </ul>
