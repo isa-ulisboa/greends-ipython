@@ -2056,6 +2056,16 @@ smallest, *others, largest = dbhs   # first value, last value, and a list with t
 ```
 (`_` is the usual name for a value that is not used.)
 
+The packed values are an ordinary **list**, used as any other list:
+```python
+print(others)            # [21.0, 24.0, 25.5, 27.0, 29.0, 33.5, 35.5, 38.0, 41.0, 52.0]: one list
+print(*others)           # 21.0 24.0 25.5 27.0 29.0 33.5 35.5 38.0 41.0 52.0: ten values
+print(len(others))       # 10
+print(others[0])         # 21.0
+species, dbh, height = measures   # a packed list can be unpacked again
+```
+`print(others)` and `print(*others)` show the same numbers, but they are not the same call. In `print(others)`, `print` receives **one** argument, the list, and shows it with brackets and commas. In `print(*others)`, the operator `*` unpacks the list (see 3.2), so `print` receives **ten** arguments, the numbers, and shows them separated by spaces. The variable `others` is the same list in both cases: only the call to `print` changes.
+
 **3.2 Unpacking into a list, a dictionary, or a function call.** In the other direction, `*` **unpacks** a list (or tuple) into its values, and `**` unpacks a dictionary into its pairs `key: value`:
 ```python
 cork_oaks = ["T01", "T02", "T05", "T11"]
