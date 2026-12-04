@@ -1925,11 +1925,12 @@ $ pytest -v test_nursery.py     # one line per test
 ```
 - `from nursery import Tray` imports the class from `nursery.py` (Class 5). This is why `nursery.py` should not contain code that runs when it is imported.
 - The test functions have no arguments, and return nothing: they only create objects, call methods, and `assert` the results.
+- `test_nursery.py` does not need `import pytest`: `assert` is part of Python, and `pytest` is the program that runs the file, from the terminal. The module `pytest` only needs to be imported when its functions are used in the tests, such as `pytest.approx` (1.3) and `pytest.raises` (1.4).
 - Each test creates its own trays, so that the tests do not depend on each other.
 
 - *Exercise 1.2*: Break `remove_plants` on purpose (replace `-=` by `+=`), run `pytest test_nursery.py`, and read the report: which test fails, and which values does `pytest` show? Then fix it.
 
-**1.3 Floats: `assert` with a tolerance.** Floats are rarely exact: in Python, `0.1 + 0.2 == 0.3` is `False` (try it). So floats should not be compared with `==`. `pytest.approx` compares them with a **tolerance**. Add to `test_nursery.py`:
+**1.3 Floats: `assert` with a tolerance.** Floats are rarely exact: in Python, `0.1 + 0.2 == 0.3` is `False` (try it). So floats should not be compared with `==`. `pytest.approx` compares them with a **tolerance**. It is a function of the module `pytest`, so add `import pytest` at the top of `test_nursery.py`, and the new test at the end:
 ```python
 import pytest
 from nursery import Tray
