@@ -2202,7 +2202,7 @@ It also works with objects, for instance with the trays of Part 1: `sorted(trays
 --- 
 
 <details markdown="block">
-<summary><h2>  Class 13 (December 11, 2026): introduction to IoT with Raspberry Pi </h2></summary>
+<summary><h2>  Class 13 (December 11, 2026): physical computing with Raspberry Pi: ssh, GPIO, leds and buttons </h2></summary>
 
 - Video suggestion: [Raspberry Pi for beginners](https://www.youtube.com/playlist?list=PLLSegLrePWgIDKJTkdLyyQskh2HDdEL3y)
 
@@ -2214,7 +2214,7 @@ Topics of the class:
 - Connecting RPi to a breadboard using the *gpio* pins
 - Using the *nano* text editor to create scripts
 - Running scripts in RPi with `sudo python3 test.py`
-- Implementing some basic recipes from `gpiozero` documentation that use the following physical devices: leds, buttons, and a line sensor
+- Implementing some basic recipes from `gpiozero` documentation that use the following physical devices: leds and buttons
 
 - **Part 1** (guided): access the Raspberry Pi and run a first script.
 - **Part 2** (guided): leds and buttons on a breadboard.
@@ -2266,7 +2266,7 @@ Exercises with Raspberry Pi, breadboard, leds, button and connection wires:
 ---
 
 <details markdown="block">
-<summary><h2>  Class 14 (December 18, 2026): introduction to IoT with Raspberry Pi (cont'd) </h2></summary>
+<summary><h2>  Class 14 (December 18, 2026): physical computing with Raspberry Pi: sensor loops, thresholds and actions </h2></summary>
 
 There are many hardware adapters that make it easier to connect sensors to a microcomputer. Here we look at the *Raspberry Pi hat* included in the [Grove_Base_Kit_for_Raspberry_Pi](https://wiki.seeedstudio.com/Grove_Base_Kit_for_Raspberry_Pi/). The [Grove Base Hat for Raspberry Pi](https://wiki.seeedstudio.com/Grove_Base_Hat_for_Raspberry_Pi/) provides Digital/Analog/I2C/PWM/UART [ports](https://wiki.seeedstudio.com/Grove_Base_Hat_for_Raspberry_Pi/#hardware-overview) to the RPi allowing it to be connected to a large range of modules.
 
