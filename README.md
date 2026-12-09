@@ -2201,311 +2201,84 @@ It also works with objects, for instance with the trays of Part 1: `sorted(trays
 
 --- 
 
-<!--
-
-
 <details markdown="block">
- 
-<summary> Class 11 (November 28, 2025): Exercises </summary>
+<summary><h2>  Class 13 (December 11, 2026): introduction to IoT with Raspberry Pi </h2></summary>
 
-The class was used to revise previous topics and work on exercises, including assignment #4.
-
-</details>
-
----
-
-<details markdown="block">
-<summary> Class 12 (December 5, 2025): Packing/unpacking, args and kwargs, map, filter, lambda </summary>
-
-## The packing/unpacking operators *  and **
-
-The packing/unpacking operators allows us to deal with structures of variable length. The example below illustrates *packing* several numbers into a list.
-```python
-x=[1,2,3,4,5,6,7,8,9]
-a,*b,c=x # b is the list [2,3,4,5,6,7,8]
-print(a,b,c)
-```
-The same operator can be used to *unpack*:
-```python
-list1=[1,2,3]
-list2=[6,7,8]
-new_list=[*list1,4,5,*list2] # values are unpacked
-print(new_list)
-```
-The * and ** operator are mostly used as arguments of functions that can accept a variable number of arguments (like function `print`): the operator * allows to pack all positional arguments into a *tuple* and the operator ** allows to pack all named arguments into a *dictionary*. In the example below, the `args` refers to positional arguments and `kwargs` refers to keyword arguments (i.e named arguments) . Note that one can have a combination of regular arguments, regular named arguments, `*args`, and `**kwargs` as arguments of a function, as long as keyword arguments follow positional arguments (if you try to switch the order, Python raises a `SyntaxError`).
-
-```python
-def pack(*args, **kwargs):
-    return args,kwargs
-
-x,y=pack(1,2,10, num_years=10,rate=0.03)
-
-print('Positional arguments are packed into tuple',x)
-print('Named arguments are packed into dictionary',y)
-```
-
-<details markdown="block">
-<summary>Exercises on *args* and *kwargs* </summary>
-
-###  Summing Arguments with `*args`  
-Write a function `sum_all` that takes any number of positional arguments and returns their sum.
-
-```python
-def sum_all(*args):
-    print(args)
-    pass  # Your code here
-
-# Example usage:
-print(sum_all(1, 2, 3))       # Output: 6
-print(sum_all(10, 20, 30, 5))  # Output: 65
-```
-
-### Concatenate Strings with `*args`
-Create a function `concat_strings` that takes any number of string arguments using `*args` and concatenates them into a single string.
-
-```python
-def concat_strings(*args):
-    pass  # Your code here
-
-# Example usage:
-print(concat_strings("Hello", " ", "world", "!"))  # Output: "Hello world!"
-print(concat_strings("Python", " is", " fun!"))    # Output: "Python is fun!"
-```
-
-### Handling Default Keyword Arguments with `**kwargs`
-Write a function `greet` that accepts a keyword argument `name` (default value: `"Guest"`) and an optional keyword argument `greeting` (default value: `"Hello"`). Return the formatted greeting message. Hint: consider the method `get` for dictionaries: `get(key,default)` allows to set a default value if the `key` is not present. 
-
-```python
-def greet(**kwargs):
-    pass  # Your code here
-
-# Example usage:
-print(greet(name="Alice", greeting="Hi"))  # Output: "Hi Alice"
-print(greet(name="Bob"))                   # Output: "Hello Bob"
-print(greet())                             # Output: "Hello Guest"
-```
-
-### Combine `*args` and `**kwargs` in a descriptive string
-Write a function `describe_person` that takes positional arguments (`*args`) for hobbies and keyword arguments (`**kwargs`) for personal details (e.g., name, age). Return a formatted string describing the person.
-
-```python
-def describe_person(*args, **kwargs):
-    pass  # Your code here
-
-# Example usage:
-print(describe_person("reading", "traveling", name="Alice", age=30))
-# Output: "Alice (30 years old) enjoys reading, traveling."
-```
-
-### Filter Keyword Arguments with `**kwargs`
-Create a function `filter_kwargs` that takes any number of keyword arguments and returns a new dictionary containing only those with values greater than 10.
-
-```python
-def filter_kwargs(**kwargs):
-    pass  # Your code here
-
-# Example usage:
-print(filter_kwargs(a=5, b=15, c=20, d=3))  # Output: {'b': 15, 'c': 20}
-```
-
-### Combine `*args` for values and `**kwargs` for parameters
-
-Suppose you borrowed several amounts and you want to compute the accumulated interest over a certain number of years. Create code that is going to use the positional arguments of the function `main` below as the amounts, `num_years` as the loan duration, and `rate`as the annual interest rate.
-
-```python
-# your code
-
-if __name__=='__main__':
-    main(1,2,10,5,4,num_years=10, rate=0.05)
-```
-</details>
-
-## List and dictionary comprehension, map, filter and lambda
-
-Suppose one wants to create a list with all the cubes of even numbers up to *N*. The following scripts show how this can be done with different operators that replace the traditional *loop* structure: *list comprehension*, `filter`, `map` and `lambda`
-
-Operator `map` applies a given function to each element of a list. Likewise, `filter` applies a boolean function to filter elements of a list. Both function can be executed in parallel over the elements of the list since each output is independent of the outputs for the remainder elements of the list.
-
-* With list comprehension:
-```python
-def cube(x):
-    return x*x*x
-L=[cube(x) for x in range(N) if x%2==0]
-```
-
-* With `filter` to select even numbers and `map`to compute cubes:
-```python
-def even(x):
-    return x%2==0
-numbers=list(range(N))
-even_numbers=list(filter(even, numbers))
-cubes=list(map(cube,even_numbers))
-```
-
-* Also with `filter` and `map` but defining implicitly the *cube* and *even* functions with `lambda` instead of `def`:
-```python
-numbers=list(range(N))
-even_numbers=list(filter(lambda x: x%2==0, numbers))
-cubes=list(map(lambda x: x*x*x,even_numbers))
-```
-
-* The most compact way of solving the problem involves `lambda` and list comprehension. In the example below, one needs to indicate that the $\lambda$ function has to be applied to the variable `x` in the list comprehension, using  `(lambda x: x*x*x)(x)`. Otherwise, the output list would be a list of lambda functions.
-  
-```python
-cubes=[(lambda x: x*x*x)(x) for x in range(N) if x%2==0]
-``` 
-
-<details markdown="block">
-<summary>Further examples and exercises</summary>
-
-### Convert yields and filter high producers
-
-```python
-# Base data: crop yields in kilograms per field
-yields_kg = [8500, 12300, 6400, 10200, 7500]
-
-# Step 1: Convert each yield to tons (1 ton = 1000 kg)
-yields_tons = list(map(lambda y: y / 1000, yields_kg))
-
-print("Yields in tons:", yields_tons)
-```
-
-**Challenges:**
-
-- Filter only the fields with yield greater than 8 tons using `filter` and `lambda`.
-- Combine `map` and `filter` to first convert to tons and then keep only fields between 7 and 10 tons.
-
-***
-
-### Filter suitable soil pH and tag fields
-
-```python
-# Soil pH values for different fields
-soil_ph = [5.8, 6.3, 7.0, 4.9, 6.8, 7.5]
-
-# Step 1: Keep fields with pH between 6.0 and 7.0
-suitable_ph = list(filter(lambda p: 6.0 <= p <= 7.0, soil_ph))
-
-print("Suitable pH values:", suitable_ph)
-```
-
-**Challenges:**
-
-- Use `map` and `lambda` to transform each pH value into a label: `"low"`, `"ideal"`, or `"high"` based on simple thresholds.
-- Create a list of tuples `(pH, is_suitable)` where `is_suitable` is a Boolean from a `lambda` passed to `map`.
-
-***
-
-### Predict yield growth and flag underperformers
-
-```python
-# Yields in tons this year for several fields
-current_yields = [8.5, 6.0, 9.2, 5.5, 7.8]
-
-# Step 1: Project next year with 5% growth
-next_year_yields = list(map(lambda y: round(y * 1.05, 2), current_yields))
-
-print("Projected yields:", next_year_yields)
-```
-
-**Challenges:**
-
-- Use `filter` to select fields whose projected yield is still below 7 tons, marking them for improvement.
-- Use `map` to build a list of strings like `"Field 1: 8.93 tons"` based on the projected yields.
-
-***
-
-### Filter crops needing irrigation and scale irrigation amount
-
-```python
-# Average rainfall (mm) received by each crop type
-rainfall = [520, 680, 450, 800, 390, 710]
-
-# Step 1: Crops that need irrigation (rainfall < 500 mm)
-needs_irrigation = list(filter(lambda r: r < 500, rainfall))
-
-print("Rainfall for crops needing irrigation:", needs_irrigation)
-```
-
-**Challenges:**
-
-- Assume each crop needs at least 600 mm total; use `map` on `needs_irrigation` to compute how much extra water (in mm) each crop requires.
-
-***
-
-### Compute productivity and select top fields (example of use of zip)
-
-```python
-# Yields in tons and corresponding areas in hectares
-yields = [8.5, 9.1, 6.3, 10.0]
-areas = [2.0, 2.5, 1.8, 3.0]
-
-# Step 1: Productivity = yield / area (tons per hectare)
-productivity = list(map(lambda y_a: round(y_a[^0] / y_a[^1], 2), zip(yields, areas)))
-
-print("Productivity (tons/ha):", productivity)
-```
-
-**Challenges:**
-
-- Use `filter` to keep only fields with productivity above 3.5 tons/ha.
-- Use `map` with `zip` to generate a list like `("Field 1", productivity_value)` and then `filter` to keep only “high productivity” fields.
-
-</details>
-</details>
-
----
-
-<details markdown="block">
-<summary>  Class 13 (December 12, 2025): Introduction to IoT with Raspberry Pi</summary>
-
-Video suggestion: [Raspberry Pi for beginners](https://www.youtube.com/playlist?list=PLLSegLrePWgIDKJTkdLyyQskh2HDdEL3y)
+- Video suggestion: [Raspberry Pi for beginners](https://www.youtube.com/playlist?list=PLLSegLrePWgIDKJTkdLyyQskh2HDdEL3y)
 
 We will use Python to control physical devices through GPIO (general-purpose input/output) ports on a Raspberry Pi microcomputer. We will rely on the `gpiozero` Python package [https://gpiozero.readthedocs.io/en/latest/recipes.html](https://gpiozero.readthedocs.io/en/latest/recipes.html).
 
 Topics of the class:
 - Raspberry Pi (RPi) and PiOS (Linux)
-- Retrieve local address of the Raspberry Pi with `hostname -I`. To do this, open a terminal on RPi and type `hostname -I` to retrieve the IP address. Also, type in the terminal `whoiam` to retrieve the username, say 'pi'.
 - Accessing RPi remotely with `ssh` (secure shell)
 - Connecting RPi to a breadboard using the *gpio* pins
 - Using the *nano* text editor to create scripts
 - Running scripts in RPi with `sudo python3 test.py`
-- Implementing some basic recipes from `gpio zero` documentation that use the following physical devices: leds, buttons, and a line sensor
+- Implementing some basic recipes from `gpiozero` documentation that use the following physical devices: leds, buttons, and a line sensor
 
-To start (access RPi from local network):
-- You need: RPi username, say 'pi'; RPi password; and the RPi IP address, say '10.17.99.160'
-- Access RPi with `ssh`: open terminal (CRTL+R and type `cmd` in Windows) and at the terminal prompt `$` type smth like `$ssh pi@10.17.99.160` (replace by actual username and IP address). You will be prompted for the RPi password.
-- Since all the class has access to the RPi, it is important that you only work on your own working directory. So, the next step is to create it: change directory with `$cd Documents/tests` and create your temp directory with, say, `$mkdir bob` (replace by your own name). The full path to  your own working directory should be smth like `~/Documents/tests/bob`
-- Go to your directory with `$cd bob`. 
+- **Part 1** (guided): access the Raspberry Pi and run a first script.
+- **Part 2** (guided): leds and buttons on a breadboard.
+- **Part 3** (on your own): LED board.
+
+<ul>
+<details markdown="block">
+<summary> Part 1 — Access the Raspberry Pi and run a first script </summary>
+
+**1.1 Address and username of the RPi.** Open a terminal on the RPi and type `hostname -I` to retrieve its local IP address. Also, type `whoami` in the terminal to retrieve the username, say 'pi'.
+
+**1.2 Access the RPi from the local network.** You need: the RPi username, say 'pi'; the RPi password; and the RPi IP address, say '10.17.99.160'.
+- Access RPi with `ssh`: open a terminal (in Windows, press Win+R and type `cmd`) and at the terminal prompt `$` type something like `$ssh pi@10.17.99.160` (replace by actual username and IP address). You will be prompted for the RPi password.
+
+**1.3 Your own working directory.** Since all the class has access to the RPi, it is important that you only work on your own working directory. So, the next step is to create it: change directory with `$cd Documents/tests` and create your directory with, say, `$mkdir bob` (replace by your own name). The full path to your own working directory should be something like `~/Documents/tests/bob`. Go to your directory with `$cd bob`.
+
+**1.4 A first script.**
 - To create a new Python script (or to edit an existing one) type `$nano test.py`
 - Inside the file type `print('hello')`
 - Save contents with `CTRL-X`
 - Type on terminal `$sudo python3 test.py` to execute the file. This should print `hello` in the terminal. So, you have run a Python script in a Raspberry Pi.
 
-### Exercises with Raspberry Pi, breadboard, leds, button and connection wires:
+</details>
 
-1. [Blink LED](https://gpiozero.readthedocs.io/en/latest/recipes.html#led). To determine what is the resistor to use for different types of leds, check (https://www.hobby-hour.com/electronics/ledcalc.php): recall that the RPi voltage at the GPIO pins is 3.3 v.
-3. [Check if button is pressed](https://gpiozero.readthedocs.io/en/latest/recipes.html#button)
-4. [Button controlled LED](https://gpiozero.readthedocs.io/en/latest/recipes.html#button-controlled-led)
-5. [Reaction game](https://gpiozero.readthedocs.io/en/latest/recipes.html#reaction-game)
-6. [LED board](https://gpiozero.readthedocs.io/en/latest/recipes.html#ledboard)
+<details markdown="block">
+<summary> Part 2 — Leds and buttons on a breadboard </summary>
 
-### Additional exercises for led board with gpiozero
-1. [LED_board](https://gpiozero.readthedocs.io/en/latest/recipes.html#ledboard). Interpret the code and verify that it is behaving as expected.
+Exercises with Raspberry Pi, breadboard, leds, button and connection wires:
 
-2. Look at the [advanced recipes for LEDboard](https://gpiozero.readthedocs.io/en/latest/recipes_advanced.html#ledboard-advanced). Create a "pyramid" of lights 5-3-1-3-5, that turn on and off and pause 1 second. You can build a loop such that the pyramid runs only 4 times and the execution stops.
+- **2.1** [Blink LED](https://gpiozero.readthedocs.io/en/latest/recipes.html#led). To determine what is the resistor to use for different types of leds, check (https://www.hobby-hour.com/electronics/ledcalc.php): recall that the RPi voltage at the GPIO pins is 3.3 V.
+- **2.2** [Check if button is pressed](https://gpiozero.readthedocs.io/en/latest/recipes.html#button)
+- **2.3** [Button controlled LED](https://gpiozero.readthedocs.io/en/latest/recipes.html#button-controlled-led)
+- **2.4** [Reaction game](https://gpiozero.readthedocs.io/en/latest/recipes.html#reaction-game)
+- **2.5** [LED board](https://gpiozero.readthedocs.io/en/latest/recipes.html#ledboard)
+
+</details>
+
+<details markdown="block">
+<summary> Part 3 — On your own: LED board </summary>
+
+- **3.1** [LED_board](https://gpiozero.readthedocs.io/en/latest/recipes.html#ledboard). Interpret the code and verify that it is behaving as expected.
+- **3.2** Look at the [advanced recipes for LEDboard](https://gpiozero.readthedocs.io/en/latest/recipes_advanced.html#ledboard-advanced). Create a "pyramid" of lights 5-3-1-3-5, that turn on and off and pause 1 second. You can build a loop such that the pyramid runs only 4 times and the execution stops.
+
+</details>
+</ul>
 
 </details>
 
 ---
 
 <details markdown="block">
-<summary> Class 14 (December 19, 2025): Introduction to IoT with Raspberry Pi (cont'd)</summary>
+<summary><h2>  Class 14 (December 18, 2026): introduction to IoT with Raspberry Pi (cont'd) </h2></summary>
 
+There are many hardware adapters that make it easier to connect sensors to a microcomputer. Here we look at the *Raspberry Pi hat* included in the [Grove_Base_Kit_for_Raspberry_Pi](https://wiki.seeedstudio.com/Grove_Base_Kit_for_Raspberry_Pi/). The [Grove Base Hat for Raspberry Pi](https://wiki.seeedstudio.com/Grove_Base_Hat_for_Raspberry_Pi/) provides Digital/Analog/I2C/PWM/UART [ports](https://wiki.seeedstudio.com/Grove_Base_Hat_for_Raspberry_Pi/#hardware-overview) to the RPi allowing it to be connected to a large range of modules.
 
-There are many hardware adapters that make it easier to connect sensors to a microcomputer. Here we look at the *Raspberry Pi hat* included in the  [Grove_Base_Kit_for_Raspberry_Pi](https://wiki.seeedstudio.com/Grove_Base_Kit_for_Raspberry_Pi/). The [Grove Base Hat for Raspberry Pi](https://wiki.seeedstudio.com/Grove_Base_Hat_for_Raspberry_Pi/) provides Digital/Analog/I2C/PWM/UART [ports](https://wiki.seeedstudio.com/Grove_Base_Hat_for_Raspberry_Pi/#hardware-overview) to the RPi allowing it to be connected a large range of modules. 
+- **Part 1** (guided): a temperature and humidity sensor.
+- **Part 2** (guided): an ultrasonic ranger.
+- **Part 3** (on your own): combine the sensors.
 
-The following code show how to access a [temperature and humidity sensor](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-DHT1-p-745.html) readings programmatically. The sensor is connected to digital port D5. This code also allows access to gpio pin 17 to power a LED. You can find a [picture of the circuit here](grove_temperature_humidity.jpeg).
+<ul>
+<details markdown="block">
+<summary> Part 1 — A temperature and humidity sensor </summary>
+
+**1.1** The following code shows how to access a [temperature and humidity sensor](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-DHT1-p-745.html) readings programmatically. The sensor is connected to digital port D5. This code also allows access to gpio pin 17 to power a LED. You can find a [picture of the circuit here](grove_temperature_humidity.jpeg).
 
 ```python
 import time
@@ -2524,10 +2297,15 @@ while True:
         led.off()
     time.sleep(0.5)
 ```
-### Exercises
 
-1. Adapt the code above such that the LED is on when the temperature is above 24 Celsius or below 20 and is off otherwise.
-2. Consider the circuit [pictured here](grove_ultrasonic_ranger.jpeg) that uses an ultrasonic ranger (range of 0-4 m). Interpret the code below. 
+**1.2** Adapt the code above such that the LED is on when the temperature is above 24 Celsius or below 20 and is off otherwise.
+
+</details>
+
+<details markdown="block">
+<summary> Part 2 — An ultrasonic ranger </summary>
+
+**2.1** Consider the circuit [pictured here](grove_ultrasonic_ranger.jpeg) that uses an ultrasonic ranger (range of 0-4 m). Interpret the code below.
 
 ```python
 import time
@@ -2550,7 +2328,14 @@ while True:
     time.sleep(1)
 ```
 
-3. Create a new script that combines the temperature/humidity sensor with the ultrasonic ranger sensor and the LED.
 </details>
 
--->
+<details markdown="block">
+<summary> Part 3 — On your own: combine the sensors </summary>
+
+- **3.1** Create a new script that combines the temperature/humidity sensor with the ultrasonic ranger sensor and the LED.
+
+</details>
+</ul>
+
+</details>
