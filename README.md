@@ -2266,7 +2266,9 @@ Before wiring anything, a few concepts. A water analogy helps: voltage is like t
 
 *Exercises with Raspberry Pi, breadboard, leds, button and connection wires*
 
-- **2.1** [Blink LED](https://gpiozero.readthedocs.io/en/latest/recipes.html#led). Connect a red LED in series with a 220 Ω (or larger) resistor, as explained above.
+- **2.1** [Blink LED](https://gpiozero.readthedocs.io/en/latest/recipes.html#led). Connect a red LED in series with a 220 Ω (or larger) resistor, as explained above, and as in the wiring diagram below. The recipe uses `LED(17)`, which is GPIO17, that is, physical pin 11 of the header: the GPIO number used in Python is not the pin number.
+
+  ![Wiring diagram for the Blink LED exercise](microcomputers_sensors/blink_led_wiring.svg)
 - **2.2** [Check if button is pressed](https://gpiozero.readthedocs.io/en/latest/recipes.html#button)
 - **2.3** [Button controlled LED](https://gpiozero.readthedocs.io/en/latest/recipes.html#button-controlled-led)
 - **2.4** [Reaction game](https://gpiozero.readthedocs.io/en/latest/recipes.html#reaction-game)
@@ -2300,7 +2302,7 @@ There are many hardware adapters that make it easier to connect sensors to a mic
 <details markdown="block">
 <summary> Part 1 — A temperature and humidity sensor </summary>
 
-**1.1** The following code shows how to access a [temperature and humidity sensor](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-DHT1-p-745.html) readings programmatically. The sensor is connected to digital port D5. This code also allows access to gpio pin 17 to power a LED. You can find a [picture of the circuit here](grove_temperature_humidity.jpeg).
+**1.1** The following code shows how to access a [temperature and humidity sensor](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-DHT1-p-745.html) readings programmatically. The sensor is connected to digital port D5. This code also allows access to gpio pin 17 to power a LED. You can find a [picture of the circuit here](microcomputers_sensors/grove_temperature_humidity.jpeg).
 
 ```python
 import time
@@ -2327,7 +2329,7 @@ while True:
 <details markdown="block">
 <summary> Part 2 — An ultrasonic ranger </summary>
 
-**2.1** Consider the circuit [pictured here](grove_ultrasonic_ranger.jpeg) that uses an ultrasonic ranger (range of 0-4 m). Interpret the code below.
+**2.1** Consider the circuit [pictured here](microcomputers_sensors/grove_ultrasonic_ranger.jpeg) that uses an ultrasonic ranger (range of 0-4 m). Interpret the code below.
 
 ```python
 import time
