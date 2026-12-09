@@ -2224,9 +2224,11 @@ Topics of the class:
 <details markdown="block">
 <summary> Part 1 — Access the Raspberry Pi and run a first script </summary>
 
-**1.1 Address and username of the RPi.** Open a terminal on the RPi and type `hostname -I` to retrieve its local IP address. Also, type `whoami` in the terminal to retrieve the username, say 'pi'.
+**1.1 Address and username of the RPi** (for reference only: this step is done by the instructor, who gives you the address and username in class). Open a terminal on the RPi and type `hostname -I` to retrieve its local IP address. Also, type `whoami` in the terminal to retrieve the username, say 'pi'.
 
-**1.2 Access the RPi from the local network.** You need: the RPi username, say 'pi'; the RPi password; and the RPi IP address, say '10.17.99.160'.
+**1.2 Access the RPi from the local network.** You will not use a keyboard or screen connected to the RPi: you work on your own computer, and connect to the RPi with `ssh`. **ssh** (*secure shell*) is a program that opens a terminal on another computer over the network: the commands you type are sent, encrypted, to the remote computer, run there, and their output comes back to your screen. After connecting, your terminal behaves as if it were the RPi's terminal, until you type `exit`. `ssh` is installed by default on Windows, macOS and Linux.
+
+You need: the RPi username, say 'pi'; the RPi password; and the RPi IP address, say '10.17.99.160'.
 - Access RPi with `ssh`: open a terminal (in Windows, press Win+R and type `cmd`) and at the terminal prompt `$` type something like `$ssh pi@10.17.99.160` (replace by actual username and IP address). You will be prompted for the RPi password.
 
 **1.3 Your own working directory.** Since all the class has access to the RPi, it is important that you only work on your own working directory. So, the next step is to create it: change directory with `$cd Documents/tests` and create your directory with, say, `$mkdir bob` (replace by your own name). The full path to your own working directory should be something like `~/Documents/tests/bob`. Go to your directory with `$cd bob`.
