@@ -2244,9 +2244,29 @@ You need: the RPi username, say 'pi'; the RPi password; and the RPi IP address, 
 <details markdown="block">
 <summary> Part 2 — Leds and buttons on a breadboard </summary>
 
-Exercises with Raspberry Pi, breadboard, leds, button and connection wires:
+*Basic concepts: voltage, current and resistance*
 
-- **2.1** [Blink LED](https://gpiozero.readthedocs.io/en/latest/recipes.html#led). To determine what is the resistor to use for different types of leds, check (https://www.hobby-hour.com/electronics/ledcalc.php): recall that the RPi voltage at the GPIO pins is 3.3 V.
+Before wiring anything, a few concepts. A water analogy helps: voltage is like the water pressure, current is like the flow, and a resistor is like a narrow pipe that limits the flow.
+- **Voltage** (*V*, in volts, V) is the difference in electrical "pressure" between two points, which pushes the current through a circuit. When a GPIO pin is set *on* by Python, it is at 3.3 V; when it is *off*, it is at 0 V, the same as the ground pins (GND).
+- **Current** (*I*, in amperes, A, or milliamperes, mA) is the amount of charge that flows through the circuit per second. A current only flows if there is a closed path, from the GPIO pin, through the components, back to GND.
+- **Resistance** (*R*, in ohms, Ω) is how much a component opposes the current. The three quantities are related by **Ohm's law**: *V* = *R* × *I*, or *I* = *V* / *R*.
+
+*Leds and their resistor*
+
+- A LED (*light-emitting diode*) only lets the current flow in one direction: the long leg (anode, +) goes to the GPIO pin, and the short leg (cathode, −) goes to GND. If it is reversed, it simply does not light.
+- A LED "uses" a fixed part of the voltage, its *forward voltage*: about 2 V for red, yellow and green leds, and about 3 V for blue and white leds. A small current, from 2 to 10 mA, is enough to see it light up.
+- But a LED has almost no resistance of its own: if it is connected directly between a GPIO pin and GND, nothing limits the current. This is why a LED is always connected **in series with a resistor**. With a red LED, the resistor gets the remaining 3.3 − 2 = 1.3 V, and by Ohm's law a 220 Ω resistor gives *I* = 1.3 / 220 ≈ 0.006 A = 6 mA, which is safe. A larger resistor (330 Ω, 1 kΩ) gives a dimmer, but still visible, light. To compute the resistor for other leds, you can use the calculator at https://www.hobby-hour.com/electronics/ledcalc.php, with a supply voltage of 3.3 V.
+
+*Risks of a current that is too large*
+
+- Each GPIO pin of the RPi can only supply a small current: keep it below about 16 mA per pin, and about 50 mA for all the pins together. Without a resistor, the LED tries to draw much more than that: the LED can burn, and, worse, the GPIO pin, or the whole RPi, can be permanently damaged.
+- Never connect a 3.3 V or 5 V pin directly to a GND pin (a *short circuit*), and never connect the 5 V pins to a GPIO pin: GPIO pins only accept up to 3.3 V.
+- Change the wiring with the RPi turned off, or at least with no script running, and check the circuit before running a script.
+- Buttons do not need a resistor: `gpiozero` uses a resistor built in the RPi, and pressing the button just connects the GPIO pin to GND.
+
+*Exercises with Raspberry Pi, breadboard, leds, button and connection wires*
+
+- **2.1** [Blink LED](https://gpiozero.readthedocs.io/en/latest/recipes.html#led). Connect a red LED in series with a 220 Ω (or larger) resistor, as explained above.
 - **2.2** [Check if button is pressed](https://gpiozero.readthedocs.io/en/latest/recipes.html#button)
 - **2.3** [Button controlled LED](https://gpiozero.readthedocs.io/en/latest/recipes.html#button-controlled-led)
 - **2.4** [Reaction game](https://gpiozero.readthedocs.io/en/latest/recipes.html#reaction-game)
