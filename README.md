@@ -2300,14 +2300,13 @@ Before wiring anything, a few concepts. A water analogy helps: voltage is like t
 - **2.3** [Check if button is pressed](https://gpiozero.readthedocs.io/en/latest/recipes.html#button)
 - **2.4** [Button controlled LED](https://gpiozero.readthedocs.io/en/latest/recipes.html#button-controlled-led). Note the last line of the recipe, `pause()`, from the module `signal`. The lines `button.when_pressed = led.on` and `button.when_released = led.off` do not wait for the button: they only tell `gpiozero` which method to call when the button changes, and `gpiozero` watches the button in the background. Without `pause()`, the script would reach its end immediately and stop, and the button would do nothing. `pause()` keeps the script waiting, without using the CPU, until it receives a *signal* from the operating system: `CTRL-C` sends one, which stops the script. `pause()` exists only on Linux and macOS, not on Windows.
 - **2.5** [Reaction game](https://gpiozero.readthedocs.io/en/latest/recipes.html#reaction-game)
-- **2.6** [LED board](https://gpiozero.readthedocs.io/en/latest/recipes.html#ledboard). `LEDBoard` is the `gpiozero` version of the `LEDChain` of 2.2c: an object that has several leds.
 
 </details>
 
 <details markdown="block">
 <summary> Part 3 — On your own: LED board </summary>
 
-- **3.1** [LED_board](https://gpiozero.readthedocs.io/en/latest/recipes.html#ledboard). Interpret the code and verify that it is behaving as expected.
+- **3.1** [LED board](https://gpiozero.readthedocs.io/en/latest/recipes.html#ledboard). `LEDBoard` is the `gpiozero` version of the `LEDChain` of 2.2c: an object that has several leds. Interpret the code and verify that it is behaving as expected.
 - **3.2** Look at the [advanced recipes for LEDboard](https://gpiozero.readthedocs.io/en/latest/recipes_advanced.html#ledboard-advanced). Create a "pyramid" of lights 5-3-1-3-5, that turn on and off and pause 1 second. You can build a loop such that the pyramid runs only 4 times and the execution stops.
 
 </details>
