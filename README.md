@@ -2269,10 +2269,38 @@ Before wiring anything, a few concepts. A water analogy helps: voltage is like t
 - **2.1** [Blink LED](https://gpiozero.readthedocs.io/en/latest/recipes.html#led). Connect a red LED in series with a 220 Ω (or larger) resistor, as explained above, and as in the wiring diagram below. The recipe uses `LED(17)`, which is GPIO17, that is, physical pin 11 of the header: the GPIO number used in Python is not the pin number.
 
   ![Wiring diagram for the Blink LED exercise](microcomputers_sensors/blink_led_wiring.svg)
-- **2.2** [Check if button is pressed](https://gpiozero.readthedocs.io/en/latest/recipes.html#button)
-- **2.3** [Button controlled LED](https://gpiozero.readthedocs.io/en/latest/recipes.html#button-controlled-led)
-- **2.4** [Reaction game](https://gpiozero.readthedocs.io/en/latest/recipes.html#reaction-game)
-- **2.5** [LED board](https://gpiozero.readthedocs.io/en/latest/recipes.html#ledboard)
+- **2.2** *Three leds in succession.* Connect three leds (red, yellow and green), each in series with its own 220 Ω resistor, to GPIO17, GPIO27 and GPIO22 (physical pins 11, 13 and 15), as in the wiring diagram below. The three resistors go to the − rail along the edge of the breadboard, whose holes are all connected, and which is connected to GND (pin 9). Each led draws about 6 mA, so the three together draw about 18 mA, well below the limit of 50 mA for all the pins.
+
+  ![Wiring diagram for the three leds exercise](microcomputers_sensors/three_leds_wiring.svg)
+
+  - *2.2a A loop.* Create the three leds with `LED(17)`, `LED(27)` and `LED(22)`, and store them in a list. Write a loop that turns each led on for 0.5 s and then off, one after the other, and repeats the sequence 5 times. Note that `led.blink()` does not help here: it blinks the led in the background, and the script goes on immediately, so the three leds would blink at the same time.
+  - *2.2b A child class (inheritance).* A `SignalLED` *is an* `LED` (Class 11, 4.2) with an extra method, `flash`, that blinks the led `n` times and stops. It inherits all the attributes and methods of `LED` (`on`, `off`, `blink`, ...):
+    ```python
+    from gpiozero import LED
+    from time import sleep
+
+    class SignalLED(LED):
+        def flash(self, n, t=0.5):
+            for _ in range(n):
+                self.on()
+                sleep(t)
+                self.off()
+                sleep(t)
+
+    red = SignalLED(17)
+    red.flash(3)
+    ```
+  - *2.2c A class that has leds (composition).* Complete the class `LEDChain` below, by writing the method `blink_in_succession(self, t=0.5, rounds=5)`, based on your loop of 2.2a. Then create `chain = LEDChain(17, 27, 22)` and call `chain.blink_in_succession()`.
+    ```python
+    class LEDChain:
+        def __init__(self, *pins):
+            self.leds = [SignalLED(pin) for pin in pins]   # a chain has leds: composition
+    ```
+    `*pins` packs any number of GPIO numbers into a tuple (Class 12, 3.3). Why would `class LEDChain(LED)` make no sense? (See Class 11, 4.3.)
+- **2.3** [Check if button is pressed](https://gpiozero.readthedocs.io/en/latest/recipes.html#button)
+- **2.4** [Button controlled LED](https://gpiozero.readthedocs.io/en/latest/recipes.html#button-controlled-led)
+- **2.5** [Reaction game](https://gpiozero.readthedocs.io/en/latest/recipes.html#reaction-game)
+- **2.6** [LED board](https://gpiozero.readthedocs.io/en/latest/recipes.html#ledboard). `LEDBoard` is the `gpiozero` version of the `LEDChain` of 2.2c: an object that has several leds.
 
 </details>
 

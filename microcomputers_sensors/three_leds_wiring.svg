@@ -1,0 +1,215 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 770" width="1000" height="770" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <rect width="1000" height="770" fill="#ffffff"/>
+
+  <!-- ===== Raspberry Pi GPIO header (pins 1-16) ===== -->
+  <text x="70" y="28" font-size="15" font-weight="600" fill="#222">Raspberry Pi: GPIO header, pins 1–16 (pin 1 is the square pad, at the corner of the board)</text>
+  <g font-size="12" fill="#444" text-anchor="middle">
+    <text x="100" y="54">5V</text>
+    <text x="156" y="54">5V</text>
+    <text x="212" y="54">GND</text>
+    <text x="268" y="54">GPIO14</text>
+    <text x="324" y="54">GPIO15</text>
+    <text x="380" y="54">GPIO18</text>
+    <text x="436" y="54">GND</text>
+    <text x="492" y="54">GPIO23</text>
+  </g>
+  <rect x="75" y="62" width="442" height="76" rx="6" fill="#2f6b45"/>
+
+  <!-- ===== wires (drawn before badges and pins, so these sit on top) ===== -->
+  <!-- GND: pin 9 -> the − rail, around the left of the breadboard -->
+  <path d="M324,120 V195 H185 V495 H222" fill="none" stroke="#222" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- GPIO17: pin 11 -> column 6, row a -->
+  <path d="M380,120 V240 H392 V300" fill="none" stroke="#e8590c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- GPIO27: pin 13 -> column 12, row a -->
+  <path d="M436,120 V220 H596 V300" fill="none" stroke="#7048e8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- GPIO22: pin 15 -> column 18, row a -->
+  <path d="M492,120 V200 H800 V300" fill="none" stroke="#1098ad" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- pins -->
+  <g font-size="10" text-anchor="middle" font-weight="600">
+    <!-- even row (top) -->
+    <circle cx="100" cy="80" r="11" fill="#d4b45a"/><text x="100" y="84" fill="#333">2</text>
+    <circle cx="156" cy="80" r="11" fill="#d4b45a"/><text x="156" y="84" fill="#333">4</text>
+    <circle cx="212" cy="80" r="11" fill="#d4b45a"/><text x="212" y="84" fill="#333">6</text>
+    <circle cx="268" cy="80" r="11" fill="#d4b45a"/><text x="268" y="84" fill="#333">8</text>
+    <circle cx="324" cy="80" r="11" fill="#d4b45a"/><text x="324" y="84" fill="#333">10</text>
+    <circle cx="380" cy="80" r="11" fill="#d4b45a"/><text x="380" y="84" fill="#333">12</text>
+    <circle cx="436" cy="80" r="11" fill="#d4b45a"/><text x="436" y="84" fill="#333">14</text>
+    <circle cx="492" cy="80" r="11" fill="#d4b45a"/><text x="492" y="84" fill="#333">16</text>
+    <!-- odd row (bottom) -->
+    <rect x="89" y="109" width="22" height="22" rx="2" fill="#d4b45a"/><text x="100" y="124" fill="#333">1</text>
+    <circle cx="156" cy="120" r="11" fill="#d4b45a"/><text x="156" y="124" fill="#333">3</text>
+    <circle cx="212" cy="120" r="11" fill="#d4b45a"/><text x="212" y="124" fill="#333">5</text>
+    <circle cx="268" cy="120" r="11" fill="#d4b45a"/><text x="268" y="124" fill="#333">7</text>
+    <circle cx="324" cy="120" r="12" fill="#222" stroke="#fff" stroke-width="2"/><text x="324" y="124" fill="#fff">9</text>
+    <circle cx="380" cy="120" r="12" fill="#e8590c" stroke="#fff" stroke-width="2"/><text x="380" y="124" fill="#fff">11</text>
+    <circle cx="436" cy="120" r="12" fill="#7048e8" stroke="#fff" stroke-width="2"/><text x="436" y="124" fill="#fff">13</text>
+    <circle cx="492" cy="120" r="12" fill="#1098ad" stroke="#fff" stroke-width="2"/><text x="492" y="124" fill="#fff">15</text>
+  </g>
+
+  <!-- odd-pin labels (below), as badges -->
+  <g font-size="12" text-anchor="middle">
+    <rect x="80" y="150" width="40" height="20" rx="4" fill="#eee"/><text x="100" y="164" fill="#444">3V3</text>
+    <rect x="130" y="150" width="52" height="20" rx="4" fill="#eee"/><text x="156" y="164" fill="#444">GPIO2</text>
+    <rect x="186" y="150" width="52" height="20" rx="4" fill="#eee"/><text x="212" y="164" fill="#444">GPIO3</text>
+    <rect x="242" y="150" width="52" height="20" rx="4" fill="#eee"/><text x="268" y="164" fill="#444">GPIO4</text>
+    <rect x="302" y="150" width="44" height="20" rx="4" fill="#222"/><text x="324" y="164" fill="#fff" font-weight="600">GND</text>
+    <rect x="354" y="150" width="52" height="20" rx="4" fill="#e8590c"/><text x="380" y="164" fill="#fff" font-weight="600">GPIO17</text>
+    <rect x="410" y="150" width="52" height="20" rx="4" fill="#7048e8"/><text x="436" y="164" fill="#fff" font-weight="600">GPIO27</text>
+    <rect x="466" y="150" width="52" height="20" rx="4" fill="#1098ad"/><text x="492" y="164" fill="#fff" font-weight="600">GPIO22</text>
+  </g>
+
+  <!-- wire legend -->
+  <g font-size="12" fill="#444">
+    <rect x="560" y="61" width="18" height="6" rx="2" fill="#e8590c"/><text x="586" y="70">orange wire: GPIO17 (pin 11) → column 6</text>
+    <rect x="560" y="83" width="18" height="6" rx="2" fill="#7048e8"/><text x="586" y="92">purple wire: GPIO27 (pin 13) → column 12</text>
+    <rect x="560" y="105" width="18" height="6" rx="2" fill="#1098ad"/><text x="586" y="114">teal wire: GPIO22 (pin 15) → column 18</text>
+    <rect x="560" y="127" width="18" height="6" rx="2" fill="#222"/><text x="586" y="136">black wire: GND (pin 9) → − rail</text>
+  </g>
+
+  <!-- ===== Breadboard ===== -->
+  <rect x="200" y="262" width="760" height="266" rx="8" fill="#f4f1ea" stroke="#c9c2b3" stroke-width="2"/>
+
+  <!-- connected strips used by the circuit: columns, and the − rail -->
+  <g fill="#dbe7f7">
+    <rect x="312" y="288" width="24" height="144" rx="5"/>
+    <rect x="380" y="288" width="24" height="144" rx="5"/>
+    <rect x="516" y="288" width="24" height="144" rx="5"/>
+    <rect x="584" y="288" width="24" height="144" rx="5"/>
+    <rect x="720" y="288" width="24" height="144" rx="5"/>
+    <rect x="788" y="288" width="24" height="144" rx="5"/>
+    <rect x="210" y="483" width="740" height="24" rx="5"/>
+  </g>
+  <!-- − rail line, along the edge of the breadboard -->
+  <path d="M210,515 H950" stroke="#1c7ed6" stroke-width="2"/>
+  <text x="207" y="519" font-size="14" font-weight="700" fill="#1c7ed6" text-anchor="middle">−</text>
+
+  <!-- holes: columns 1-22 at x = 222 + 34*(c-1); rows a-e at y = 300..420; − rail at y = 495 -->
+  <g fill="#6b6559">
+    <rect x="219" y="297" width="6" height="6"/><rect x="253" y="297" width="6" height="6"/><rect x="287" y="297" width="6" height="6"/><rect x="321" y="297" width="6" height="6"/><rect x="355" y="297" width="6" height="6"/><rect x="389" y="297" width="6" height="6"/><rect x="423" y="297" width="6" height="6"/><rect x="457" y="297" width="6" height="6"/><rect x="491" y="297" width="6" height="6"/><rect x="525" y="297" width="6" height="6"/><rect x="559" y="297" width="6" height="6"/><rect x="593" y="297" width="6" height="6"/><rect x="627" y="297" width="6" height="6"/><rect x="661" y="297" width="6" height="6"/><rect x="695" y="297" width="6" height="6"/><rect x="729" y="297" width="6" height="6"/><rect x="763" y="297" width="6" height="6"/><rect x="797" y="297" width="6" height="6"/><rect x="831" y="297" width="6" height="6"/><rect x="865" y="297" width="6" height="6"/><rect x="899" y="297" width="6" height="6"/><rect x="933" y="297" width="6" height="6"/>
+    <rect x="219" y="327" width="6" height="6"/><rect x="253" y="327" width="6" height="6"/><rect x="287" y="327" width="6" height="6"/><rect x="321" y="327" width="6" height="6"/><rect x="355" y="327" width="6" height="6"/><rect x="389" y="327" width="6" height="6"/><rect x="423" y="327" width="6" height="6"/><rect x="457" y="327" width="6" height="6"/><rect x="491" y="327" width="6" height="6"/><rect x="525" y="327" width="6" height="6"/><rect x="559" y="327" width="6" height="6"/><rect x="593" y="327" width="6" height="6"/><rect x="627" y="327" width="6" height="6"/><rect x="661" y="327" width="6" height="6"/><rect x="695" y="327" width="6" height="6"/><rect x="729" y="327" width="6" height="6"/><rect x="763" y="327" width="6" height="6"/><rect x="797" y="327" width="6" height="6"/><rect x="831" y="327" width="6" height="6"/><rect x="865" y="327" width="6" height="6"/><rect x="899" y="327" width="6" height="6"/><rect x="933" y="327" width="6" height="6"/>
+    <rect x="219" y="357" width="6" height="6"/><rect x="253" y="357" width="6" height="6"/><rect x="287" y="357" width="6" height="6"/><rect x="321" y="357" width="6" height="6"/><rect x="355" y="357" width="6" height="6"/><rect x="389" y="357" width="6" height="6"/><rect x="423" y="357" width="6" height="6"/><rect x="457" y="357" width="6" height="6"/><rect x="491" y="357" width="6" height="6"/><rect x="525" y="357" width="6" height="6"/><rect x="559" y="357" width="6" height="6"/><rect x="593" y="357" width="6" height="6"/><rect x="627" y="357" width="6" height="6"/><rect x="661" y="357" width="6" height="6"/><rect x="695" y="357" width="6" height="6"/><rect x="729" y="357" width="6" height="6"/><rect x="763" y="357" width="6" height="6"/><rect x="797" y="357" width="6" height="6"/><rect x="831" y="357" width="6" height="6"/><rect x="865" y="357" width="6" height="6"/><rect x="899" y="357" width="6" height="6"/><rect x="933" y="357" width="6" height="6"/>
+    <rect x="219" y="387" width="6" height="6"/><rect x="253" y="387" width="6" height="6"/><rect x="287" y="387" width="6" height="6"/><rect x="321" y="387" width="6" height="6"/><rect x="355" y="387" width="6" height="6"/><rect x="389" y="387" width="6" height="6"/><rect x="423" y="387" width="6" height="6"/><rect x="457" y="387" width="6" height="6"/><rect x="491" y="387" width="6" height="6"/><rect x="525" y="387" width="6" height="6"/><rect x="559" y="387" width="6" height="6"/><rect x="593" y="387" width="6" height="6"/><rect x="627" y="387" width="6" height="6"/><rect x="661" y="387" width="6" height="6"/><rect x="695" y="387" width="6" height="6"/><rect x="729" y="387" width="6" height="6"/><rect x="763" y="387" width="6" height="6"/><rect x="797" y="387" width="6" height="6"/><rect x="831" y="387" width="6" height="6"/><rect x="865" y="387" width="6" height="6"/><rect x="899" y="387" width="6" height="6"/><rect x="933" y="387" width="6" height="6"/>
+    <rect x="219" y="417" width="6" height="6"/><rect x="253" y="417" width="6" height="6"/><rect x="287" y="417" width="6" height="6"/><rect x="321" y="417" width="6" height="6"/><rect x="355" y="417" width="6" height="6"/><rect x="389" y="417" width="6" height="6"/><rect x="423" y="417" width="6" height="6"/><rect x="457" y="417" width="6" height="6"/><rect x="491" y="417" width="6" height="6"/><rect x="525" y="417" width="6" height="6"/><rect x="559" y="417" width="6" height="6"/><rect x="593" y="417" width="6" height="6"/><rect x="627" y="417" width="6" height="6"/><rect x="661" y="417" width="6" height="6"/><rect x="695" y="417" width="6" height="6"/><rect x="729" y="417" width="6" height="6"/><rect x="763" y="417" width="6" height="6"/><rect x="797" y="417" width="6" height="6"/><rect x="831" y="417" width="6" height="6"/><rect x="865" y="417" width="6" height="6"/><rect x="899" y="417" width="6" height="6"/><rect x="933" y="417" width="6" height="6"/>
+    <rect x="219" y="492" width="6" height="6"/><rect x="253" y="492" width="6" height="6"/><rect x="287" y="492" width="6" height="6"/><rect x="321" y="492" width="6" height="6"/><rect x="355" y="492" width="6" height="6"/><rect x="389" y="492" width="6" height="6"/><rect x="423" y="492" width="6" height="6"/><rect x="457" y="492" width="6" height="6"/><rect x="491" y="492" width="6" height="6"/><rect x="525" y="492" width="6" height="6"/><rect x="559" y="492" width="6" height="6"/><rect x="593" y="492" width="6" height="6"/><rect x="627" y="492" width="6" height="6"/><rect x="661" y="492" width="6" height="6"/><rect x="695" y="492" width="6" height="6"/><rect x="729" y="492" width="6" height="6"/><rect x="763" y="492" width="6" height="6"/><rect x="797" y="492" width="6" height="6"/><rect x="831" y="492" width="6" height="6"/><rect x="865" y="492" width="6" height="6"/><rect x="899" y="492" width="6" height="6"/><rect x="933" y="492" width="6" height="6"/>
+  </g>
+
+  <!-- row letters -->
+  <g font-size="11" fill="#8a8273" text-anchor="middle">
+    <text x="207" y="304">a</text><text x="207" y="334">b</text><text x="207" y="364">c</text><text x="207" y="394">d</text><text x="207" y="424">e</text>
+  </g>
+  <!-- column numbers -->
+  <g font-size="11" fill="#8a8273" text-anchor="middle">
+    <text x="222" y="282">1</text>
+    <text x="324" y="282" font-weight="700" fill="#333">4</text>
+    <text x="392" y="282" font-weight="700" fill="#333">6</text>
+    <text x="528" y="282" font-weight="700" fill="#333">10</text>
+    <text x="596" y="282" font-weight="700" fill="#333">12</text>
+    <text x="732" y="282" font-weight="700" fill="#333">16</text>
+    <text x="800" y="282" font-weight="700" fill="#333">18</text>
+    <text x="936" y="282">22</text>
+  </g>
+
+  <!-- wire tips -->
+  <circle cx="222" cy="495" r="5" fill="#222"/>
+  <circle cx="392" cy="300" r="5" fill="#e8590c"/>
+  <circle cx="596" cy="300" r="5" fill="#7048e8"/>
+  <circle cx="800" cy="300" r="5" fill="#1098ad"/>
+
+  <!-- LED (red): long leg (+) in column 6 row c; short leg (−) in column 4 row c -->
+  <g transform="translate(-136,0)">
+    <path d="M502,344 L502,350 L528,358" fill="none" stroke="#999" stroke-width="3" stroke-linecap="round"/>
+    <path d="M486,344 L460,358" fill="none" stroke="#999" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="528" cy="360" r="4" fill="#999"/>
+    <circle cx="460" cy="360" r="4" fill="#999"/>
+    <path d="M478,342 V326 A16,16 0 0 1 510,326 V342 Z" fill="#e03131" fill-opacity="0.85" stroke="#a51d1d" stroke-width="1.5"/>
+    <rect x="474" y="340" width="40" height="6" rx="1" fill="#c92a2a"/>
+  </g>
+  <!-- resistor: column 4 row e -> − rail -->
+  <path d="M324,420 V432 M324,478 V495" stroke="#999" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="324" cy="420" r="4" fill="#999"/><circle cx="324" cy="495" r="4" fill="#999"/>
+  <rect x="314" y="430" width="20" height="50" rx="8" fill="#d8b98a" stroke="#a8895a"/>
+  <rect x="314" y="438" width="20" height="6" fill="#c92a2a"/><rect x="314" y="449" width="20" height="6" fill="#c92a2a"/><rect x="314" y="460" width="20" height="6" fill="#7a4a1f"/><rect x="314" y="471" width="20" height="5" fill="#c9a227"/>
+  <!-- LED (yellow): long leg (+) in column 12 row c; short leg (−) in column 10 row c -->
+  <g transform="translate(68,0)">
+    <path d="M502,344 L502,350 L528,358" fill="none" stroke="#999" stroke-width="3" stroke-linecap="round"/>
+    <path d="M486,344 L460,358" fill="none" stroke="#999" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="528" cy="360" r="4" fill="#999"/>
+    <circle cx="460" cy="360" r="4" fill="#999"/>
+    <path d="M478,342 V326 A16,16 0 0 1 510,326 V342 Z" fill="#fcc419" fill-opacity="0.85" stroke="#e67700" stroke-width="1.5"/>
+    <rect x="474" y="340" width="40" height="6" rx="1" fill="#f08c00"/>
+  </g>
+  <!-- resistor: column 10 row e -> − rail -->
+  <path d="M528,420 V432 M528,478 V495" stroke="#999" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="528" cy="420" r="4" fill="#999"/><circle cx="528" cy="495" r="4" fill="#999"/>
+  <rect x="518" y="430" width="20" height="50" rx="8" fill="#d8b98a" stroke="#a8895a"/>
+  <rect x="518" y="438" width="20" height="6" fill="#c92a2a"/><rect x="518" y="449" width="20" height="6" fill="#c92a2a"/><rect x="518" y="460" width="20" height="6" fill="#7a4a1f"/><rect x="518" y="471" width="20" height="5" fill="#c9a227"/>
+  <!-- LED (green): long leg (+) in column 18 row c; short leg (−) in column 16 row c -->
+  <g transform="translate(272,0)">
+    <path d="M502,344 L502,350 L528,358" fill="none" stroke="#999" stroke-width="3" stroke-linecap="round"/>
+    <path d="M486,344 L460,358" fill="none" stroke="#999" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="528" cy="360" r="4" fill="#999"/>
+    <circle cx="460" cy="360" r="4" fill="#999"/>
+    <path d="M478,342 V326 A16,16 0 0 1 510,326 V342 Z" fill="#40c057" fill-opacity="0.85" stroke="#2b8a3e" stroke-width="1.5"/>
+    <rect x="474" y="340" width="40" height="6" rx="1" fill="#37b24d"/>
+  </g>
+  <!-- resistor: column 16 row e -> − rail -->
+  <path d="M732,420 V432 M732,478 V495" stroke="#999" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="732" cy="420" r="4" fill="#999"/><circle cx="732" cy="495" r="4" fill="#999"/>
+  <rect x="722" y="430" width="20" height="50" rx="8" fill="#d8b98a" stroke="#a8895a"/>
+  <rect x="722" y="438" width="20" height="6" fill="#c92a2a"/><rect x="722" y="449" width="20" height="6" fill="#c92a2a"/><rect x="722" y="460" width="20" height="6" fill="#7a4a1f"/><rect x="722" y="471" width="20" height="5" fill="#c9a227"/>
+
+  <!-- callouts, below each LED -->
+  <g font-size="12" fill="#333" text-anchor="middle">
+    <text x="358" y="550" font-weight="600">red LED (GPIO17)</text>
+    <text x="358" y="566" fill="#555">long leg (+) → column 6</text>
+    <text x="358" y="582" fill="#555">short leg (−) → column 4</text>
+    <text x="358" y="598" fill="#555">220 Ω: column 4 → − rail</text>
+    <text x="562" y="550" font-weight="600">yellow LED (GPIO27)</text>
+    <text x="562" y="566" fill="#555">long leg (+) → column 12</text>
+    <text x="562" y="582" fill="#555">short leg (−) → column 10</text>
+    <text x="562" y="598" fill="#555">220 Ω: column 10 → − rail</text>
+    <text x="766" y="550" font-weight="600">green LED (GPIO22)</text>
+    <text x="766" y="566" fill="#555">long leg (+) → column 18</text>
+    <text x="766" y="582" fill="#555">short leg (−) → column 16</text>
+    <text x="766" y="598" fill="#555">220 Ω: column 16 → − rail</text>
+  </g>
+  <g font-size="12" fill="#555">
+    <rect x="70" y="613" width="14" height="14" rx="2" fill="#dbe7f7"/>
+    <text x="92" y="624">Holes connected inside the breadboard: each numbered column (holes a–e), and the whole − rail along the edge</text>
+  </g>
+
+  <!-- ===== Schematic ===== -->
+  <text x="70" y="662" font-size="13" font-weight="600" fill="#222">The same circuit, as a schematic: three branches, each with its own LED and resistor, that share the same GND</text>
+  <g stroke="#333" stroke-width="2" fill="none">
+    <path d="M185,690 H300"/>
+    <path d="M300,680 L300,700 L320,690 Z" fill="#e03131"/>
+    <path d="M322,680 V700"/>
+    <path d="M322,690 H420"/>
+    <rect x="420" y="683" width="60" height="14" fill="#fff"/>
+    <path d="M480,690 H600"/>
+    <path d="M185,720 H300"/>
+    <path d="M300,710 L300,730 L320,720 Z" fill="#fcc419"/>
+    <path d="M322,710 V730"/>
+    <path d="M322,720 H420"/>
+    <rect x="420" y="713" width="60" height="14" fill="#fff"/>
+    <path d="M480,720 H600"/>
+    <path d="M185,750 H300"/>
+    <path d="M300,740 L300,760 L320,750 Z" fill="#40c057"/>
+    <path d="M322,740 V760"/>
+    <path d="M322,750 H420"/>
+    <rect x="420" y="743" width="60" height="14" fill="#fff"/>
+    <path d="M480,750 H600"/>
+    <path d="M600,690 V750"/>
+    <path d="M600,720 H630"/>
+  </g>
+  <g font-size="12" fill="#333">
+    <text x="70" y="694" fill="#e8590c" font-weight="600">GPIO17 (pin 11)</text>
+    <text x="450" y="679" text-anchor="middle" font-size="11">220 Ω</text>
+    <text x="70" y="724" fill="#7048e8" font-weight="600">GPIO27 (pin 13)</text>
+    <text x="450" y="709" text-anchor="middle" font-size="11">220 Ω</text>
+    <text x="70" y="754" fill="#1098ad" font-weight="600">GPIO22 (pin 15)</text>
+    <text x="450" y="739" text-anchor="middle" font-size="11">220 Ω</text>
+    <text x="640" y="724" font-weight="600">GND (pin 9)</text>
+  </g>
+</svg>
