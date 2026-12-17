@@ -2342,7 +2342,7 @@ There are many hardware adapters that make it easier to connect sensors to a mic
 
 - **Part 1** (guided): a temperature and humidity sensor.
 - **Part 2** (guided): an ultrasonic ranger.
-- **Part 3** (on your own): combine the sensors.
+- **Part 3** (on your own): the ultrasonic ranger with a buzzer.
 
 <ul>
 <details markdown="block">
@@ -2401,9 +2401,21 @@ while True:
 </details>
 
 <details markdown="block">
-<summary> Part 3 — On your own: combine the sensors </summary>
+<summary> Part 3 — On your own: the ultrasonic ranger with a buzzer </summary>
 
-- **3.1** Create a new script that combines the temperature/humidity sensor with the ultrasonic ranger sensor and the LED.
+The [Grove - Buzzer](https://wiki.seeedstudio.com/Grove-Buzzer/) is a digital module, like a led: it sounds when its pin is HIGH and is silent when its pin is LOW. So it can be controlled with the class `Buzzer` of `gpiozero`, which has the same methods `on()`, `off()` and `beep()` as `LED` (Class 13). Keep the ultrasonic ranger on port D5 and connect the buzzer to port D22, which is GPIO22. (Do not use port D16: it also uses GPIO17, the pin of the LED.) Test the buzzer alone first:
+
+```python
+from gpiozero import Buzzer
+
+buzzer = Buzzer(22)
+buzzer.beep(on_time=0.1, off_time=0.1, n=3, background=False)  # 3 short beeps
+```
+
+`background=False` makes the script wait until the 3 beeps are over. Without it, `beep` works in the background (as `blink` in Class 13, 2.2a), the script reaches its end immediately, and the buzzer stops before it makes any sound.
+
+- **3.1** *An alarm.* Adapt the script of Part 2, such that the buzzer sounds while an object is closer than 20 cm to the ultrasonic ranger, and is silent otherwise. Store the threshold of 20 cm in a variable, so that it is easy to change.
+- **3.2** *A parking sensor.* As the parking sensor of a car, the buzzer now beeps when an object is closer than the threshold, and beeps faster as the object gets closer. Inside the loop, use `buzzer.beep(on_time=0.05, off_time=pause)`, where `pause` depends on the distance: for instance, `pause = distance / 100` gives 0.2 s at 20 cm and 0.05 s at 5 cm. Here, `beep` working in the background is useful: the loop goes on reading the sensor while the buzzer beeps, and each new call to `beep` replaces the previous one. What happens if the loop calls `beep` too often, for instance with `time.sleep(0.05)`? Try different values.
 
 </details>
 </ul>
