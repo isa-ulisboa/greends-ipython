@@ -2417,6 +2417,62 @@ buzzer.beep(on_time=0.1, off_time=0.1, n=3, background=False)  # 3 short beeps
 - **3.1** *An alarm.* Adapt the script of Part 2, such that the buzzer sounds while an object is closer than 20 cm to the ultrasonic ranger, and is silent otherwise. Store the threshold of 20 cm in a variable, so that it is easy to change.
 - **3.2** *A parking sensor.* As the parking sensor of a car, the buzzer now beeps when an object is closer than the threshold, and beeps faster as the object gets closer. Inside the loop, use `buzzer.beep(on_time=0.05, off_time=pause)`, where `pause` depends on the distance: for instance, `pause = distance / 100` gives 0.2 s at 20 cm and 0.05 s at 5 cm. Here, `beep` working in the background is useful: the loop goes on reading the sensor while the buzzer beeps, and each new call to `beep` replaces the previous one. What happens if the loop calls `beep` too often, for instance with `time.sleep(0.05)`? Try different values.
 
+<details markdown="block">
+<summary> Solutions of 3.1 and 3.2 </summary>
+
+**3.1** An alarm:
+
+```python
+import time
+from grove.grove_ultrasonic_ranger import GroveUltrasonicRanger
+from gpiozero import Buzzer
+
+# Grove - Ultrasonic Ranger connected to port D5
+sensor = GroveUltrasonicRanger(5)
+# Grove - Buzzer connected to port D22
+buzzer = Buzzer(22)
+
+threshold = 20   # cm
+
+while True:
+    distance = sensor.get_distance()
+    print('{:.0f} cm'.format(distance))
+    if distance < threshold:
+        buzzer.on()
+    else:
+        buzzer.off()
+    time.sleep(0.2)
+```
+
+**3.2** A parking sensor: only the `if` block and the pause of the loop change.
+
+```python
+import time
+from grove.grove_ultrasonic_ranger import GroveUltrasonicRanger
+from gpiozero import Buzzer
+
+# Grove - Ultrasonic Ranger connected to port D5
+sensor = GroveUltrasonicRanger(5)
+# Grove - Buzzer connected to port D22
+buzzer = Buzzer(22)
+
+threshold = 20   # cm
+
+while True:
+    distance = sensor.get_distance()
+    print('{:.0f} cm'.format(distance))
+    if distance < threshold:
+        pause = distance / 100        # 20 cm -> 0.2 s, 5 cm -> 0.05 s
+        buzzer.beep(on_time=0.05, off_time=pause)
+    else:
+        buzzer.off()
+    time.sleep(0.5)
+```
+
+If the loop calls `beep` too often, each call restarts the beeping before it has time to complete a cycle, and the sound becomes irregular. The pause of the loop (0.5 s) should be longer than one beep cycle (`on_time + off_time`, at most 0.25 s here).
+
+</details>
+
 </details>
 </ul>
 
