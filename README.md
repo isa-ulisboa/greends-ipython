@@ -2403,7 +2403,7 @@ while True:
 <details markdown="block">
 <summary> Part 3 — On your own: the ultrasonic ranger with a buzzer </summary>
 
-The [Grove - Buzzer](https://wiki.seeedstudio.com/Grove-Buzzer/) is a digital module, like a led: it sounds when its pin is HIGH and is silent when its pin is LOW. So it can be controlled with the class `Buzzer` of `gpiozero`, which has the same methods `on()`, `off()` and `beep()` as `LED` (Class 13). Keep the ultrasonic ranger on port D5 and connect the buzzer to port D22, which is GPIO22. (Do not use port D16: it also uses GPIO17, the pin of the LED.) Test the buzzer alone first:
+The [Grove - Buzzer](https://wiki.seeedstudio.com/Grove-Buzzer/) is a digital module, like a led: it sounds when its pin is HIGH and is silent when its pin is LOW. So it can be controlled with the class `Buzzer` of `gpiozero`, which has the same methods `on()`, `off()` and `beep()` as `LED` (Class 13). Keep the ultrasonic ranger on port D5 and connect the buzzer to port D22, which is GPIO22. (Do not use port D16: it also uses GPIO17, the pin of the LED.) You can find a [picture of the circuit here](microcomputers_sensors/ultrasonic_ranger_buzzer.jpeg). Test the buzzer alone first:
 
 ```python
 from gpiozero import Buzzer
