@@ -2290,13 +2290,32 @@ Before wiring anything, a few concepts. A water analogy helps: voltage is like t
     red = SignalLED(17)
     red.flash(3)
     ```
-  - *2.2c A class that has leds (composition).* Complete the class `LEDChain` below, by writing the method `blink_in_succession(self, t=0.5, rounds=5)`, based on your loop of 2.2a. Then create `chain = LEDChain(17, 27, 22)` and call `chain.blink_in_succession()`.
+  - *2.2c A class that has leds (composition).* A `LEDChain` *has* leds: its attribute `self.leds` is a list of `SignalLED` objects. The script below is complete, except for the body of the method `blink_in_succession`: write it so that each led of the chain flashes `n` times, one led after the other (first the red led flashes `n` times, then the yellow, then the green). Use the method `flash` of 2.2b: you do not need to write `on`, `off` and `sleep` again. This is why the chain is made of `SignalLED` objects and not of plain `LED` objects: an `LED` does not have a method `flash`.
     ```python
+    from gpiozero import LED
+    from time import sleep
+
+    class SignalLED(LED):
+        def flash(self, n, t=0.5):
+            for _ in range(n):
+                self.on()
+                sleep(t)
+                self.off()
+                sleep(t)
+
     class LEDChain:
         def __init__(self, *pins):
             self.leds = [SignalLED(pin) for pin in pins]   # a chain has leds: composition
+
+        def blink_in_succession(self, n=3, t=0.5):
+            # complete: each led of self.leds flashes n times, one led after the other
+            ...
+
+    chain = LEDChain(17, 27, 22)
+    chain.blink_in_succession()        # each led flashes 3 times
+    chain.blink_in_succession(1, 0.2)  # each led flashes once, faster
     ```
-    `*pins` packs any number of GPIO numbers into a tuple (Class 12, 3.3). Why would `class LEDChain(LED)` make no sense? (See Class 11, 4.3.)
+    `*pins` packs any number of GPIO numbers into a tuple (Class 12, 3.3), so the same class works for a chain of 2, 3 or more leds. Questions: (1) How many lines does your method `blink_in_succession` have? Compare with the loop of 2.2a. (2) Why would `class LEDChain(LED)` make no sense? (See Class 11, 4.3.)
 - **2.3** [Check if button is pressed](https://gpiozero.readthedocs.io/en/latest/recipes.html#button)
 - **2.4** [Button controlled LED](https://gpiozero.readthedocs.io/en/latest/recipes.html#button-controlled-led). Note the last line of the recipe, `pause()`, from the module `signal`. The lines `button.when_pressed = led.on` and `button.when_released = led.off` do not wait for the button: they only tell `gpiozero` which method to call when the button changes, and `gpiozero` watches the button in the background. Without `pause()`, the script would reach its end immediately and stop, and the button would do nothing. `pause()` keeps the script waiting, without using the CPU, until it receives a *signal* from the operating system: `CTRL-C` sends one, which stops the script. `pause()` exists only on Linux and macOS, not on Windows.
 - **2.5** [Reaction game](https://gpiozero.readthedocs.io/en/latest/recipes.html#reaction-game)
